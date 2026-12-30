@@ -1,0 +1,9 @@
+{
+  "signal": "SIGSTOP",
+  "pid": 70586,
+  "pause_monotonic": 97725.602640708,
+  "pause_call_started_monotonic": 97725.602615708,
+  "checkpoint_next_chunk": 10,
+  "checkpoint_version": 5,
+  "session_timeout_ms": 10000
+}

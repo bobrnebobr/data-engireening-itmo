@@ -1,0 +1,8 @@
+Name:            lab5-quota
+Namespace:       lab5-quota
+Resource         Used  Hard
+--------         ----  ----
+limits.memory    32Mi  128Mi
+pods             1     2
+requests.cpu     600m  1
+requests.memory  16Mi  64Mi

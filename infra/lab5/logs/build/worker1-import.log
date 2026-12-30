@@ -1,0 +1,9 @@
+$ ssh -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=infra/.state/known_hosts -o ServerAliveInterval=30 -o ConnectTimeout=15 -i infra/.vagrant/machines/worker1/virtualbox/private_key -p 2241 vagrant@127.0.0.1 'sudo k3s ctr images import -'
+stdin file: infra/.state/lab5-image.tar
+started_at: 2026-12-07T22:52:29.135107+00:00
+docker.io/library/lab5 analytics:2026120	saved	
+application/vnd.oci.image.manifest.v1+json sha256:bbbb94d7891f5096050654e83574f4a555bce194c4441009006d6bdd875afeae
+Importing	elapsed: 16.4s	total:   0.0 B	(0.0 B/s)	
+
+finished_at: 2026-12-07T22:52:46.459685+00:00
+exit_code: 0

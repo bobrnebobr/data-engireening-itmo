@@ -1,0 +1,73 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ${name}
+  namespace: lab5-compute
+  labels: &labels
+    app: lab5-compute
+    lab5-run: ${prefix}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: ${timeout}
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 5
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: analytics
+        image: ${image}
+        imagePullPolicy: IfNotPresent
+        args: ${args}
+        env:
+        - name: S3_ENDPOINT
+          value: http://rustfs.data-lab.svc.cluster.local:9000
+        - name: S3_BUCKET
+          value: ${bucket}
+        - name: S3_INPUT_KEY
+          value: ${key}
+        - name: S3_REGION
+          value: us-east-1
+        - name: POLARS_MAX_THREADS
+          value: '1'
+        - name: S3_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: rustfs-credentials
+              key: access-key
+        - name: S3_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: rustfs-credentials
+              key: secret-key
+        resources:
+          requests:
+            cpu: 500m
+            memory: ${request}Mi
+          limits:
+            cpu: '1'
+            memory: ${limit}Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: tmp
+          mountPath: /tmp
+      volumes:
+      - name: tmp
+        emptyDir:
+          sizeLimit: 1Gi
+      nodeSelector:
+        kubernetes.io/hostname: worker2

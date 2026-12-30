@@ -1,0 +1,126 @@
+---
+- name: Select architecture from target facts
+  ansible.builtin.set_fact:
+    k3s_arch: "{{ {'aarch64': 'arm64', 'arm64': 'arm64', 'x86_64': 'amd64'}[ansible_architecture] }}"
+
+- name: Set architecture-specific release artifact names
+  ansible.builtin.set_fact:
+    k3s_binary_name: "{{ 'k3s-arm64' if k3s_arch == 'arm64' else 'k3s' }}"
+    k3s_checksum_name: "sha256sum-{{ k3s_arch }}.txt"
+
+- name: Create download cache on target
+  ansible.builtin.file:
+    path: "/var/cache/k3s/{{ k3s_version }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Check optional cached binary on controller
+  ansible.builtin.stat:
+    path: "{{ k3s_binary_cache }}/{{ k3s_version }}/{{ k3s_binary_name }}"
+  delegate_to: localhost
+  become: false
+  register: controller_binary
+
+- name: Check optional cached checksum on controller
+  ansible.builtin.stat:
+    path: "{{ k3s_binary_cache }}/{{ k3s_version }}/{{ k3s_checksum_name }}"
+  delegate_to: localhost
+  become: false
+  register: controller_checksum
+
+- name: Reject incomplete controller cache
+  ansible.builtin.assert:
+    that:
+      - controller_binary.stat.exists == controller_checksum.stat.exists
+    fail_msg: "Cache must contain both the binary and official checksum file."
+
+- name: Copy controller-cached checksum
+  ansible.builtin.copy:
+    src: "{{ k3s_binary_cache }}/{{ k3s_version }}/{{ k3s_checksum_name }}"
+    dest: "/var/cache/k3s/{{ k3s_version }}/{{ k3s_checksum_name }}"
+    owner: root
+    group: root
+    mode: "0644"
+  when: controller_checksum.stat.exists
+
+- name: Download official architecture checksum
+  ansible.builtin.get_url:
+    url: "{{ k3s_download_url }}/{{ k3s_checksum_name }}"
+    dest: "/var/cache/k3s/{{ k3s_version }}/{{ k3s_checksum_name }}"
+    mode: "0644"
+    timeout: 60
+  register: checksum_download
+  retries: 3
+  delay: 3
+  until: checksum_download is succeeded
+  when: not controller_checksum.stat.exists
+
+- name: Read architecture checksum file
+  ansible.builtin.slurp:
+    src: "/var/cache/k3s/{{ k3s_version }}/{{ k3s_checksum_name }}"
+  register: release_checksums
+
+- name: Select checksum for exact binary name
+  ansible.builtin.set_fact:
+    k3s_sha256: "{{ ((release_checksums.content | b64decode).splitlines() | select('search', ' [ *]?' ~ k3s_binary_name ~ '$') | first).split()[0] }}"
+
+- name: Validate release SHA-256 format
+  ansible.builtin.assert:
+    that:
+      - k3s_sha256 is match('^[a-f0-9]{64}$')
+
+- name: Copy controller-cached binary
+  ansible.builtin.copy:
+    src: "{{ k3s_binary_cache }}/{{ k3s_version }}/{{ k3s_binary_name }}"
+    dest: "/var/cache/k3s/{{ k3s_version }}/{{ k3s_binary_name }}"
+    owner: root
+    group: root
+    mode: "0755"
+  when: controller_binary.stat.exists
+
+- name: Download official k3s binary with checksum verification
+  ansible.builtin.get_url:
+    url: "{{ k3s_download_url }}/{{ k3s_binary_name }}"
+    dest: "/var/cache/k3s/{{ k3s_version }}/{{ k3s_binary_name }}"
+    checksum: "sha256:{{ k3s_sha256 }}"
+    owner: root
+    group: root
+    mode: "0755"
+    timeout: 180
+  register: binary_download
+  retries: 3
+  delay: 5
+  until: binary_download is succeeded
+  when: not controller_binary.stat.exists
+
+- name: Calculate cached binary checksum
+  ansible.builtin.stat:
+    path: "/var/cache/k3s/{{ k3s_version }}/{{ k3s_binary_name }}"
+    checksum_algorithm: sha256
+    get_checksum: true
+  register: verified_binary
+
+- name: Require cached binary to match official checksum
+  ansible.builtin.assert:
+    that:
+      - verified_binary.stat.checksum == k3s_sha256
+    fail_msg: "The cached k3s binary does not match the official SHA-256."
+
+- name: Install verified binary
+  ansible.builtin.copy:
+    src: "/var/cache/k3s/{{ k3s_version }}/{{ k3s_binary_name }}"
+    dest: /usr/local/bin/k3s
+    remote_src: true
+    owner: root
+    group: root
+    mode: "0755"
+  register: k3s_binary_install
+
+- name: Install bundled CLI symlinks
+  ansible.builtin.file:
+    src: /usr/local/bin/k3s
+    dest: "/usr/local/bin/{{ item }}"
+    state: link
+  loop: [kubectl, crictl, ctr]

@@ -1,0 +1,5 @@
+uv sync
+docker --context desktop-linux compose -f lab4/compose.yaml up -d
+uv run python -m lab4.probe_ensemble --out lab4/logs/infrastructure
+uv run python -m lab4.run_tests --skip-infrastructure
+uv run python -m unittest discover -s tests -v

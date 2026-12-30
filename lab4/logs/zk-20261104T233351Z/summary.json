@@ -1,0 +1,158 @@
+{
+  "passed": true,
+  "baseline": "s3://hh-lake/results/alias-mr-20261030T180112Z/pairs.csv",
+  "scenarios": [
+    {
+      "job_id": "zk-20261104T233351Z-unfenced",
+      "fencing": false,
+      "passed": true,
+      "session_timeout_ms": 10000,
+      "pause_checkpoint": 10,
+      "restored_checkpoint": 10,
+      "leader_change_seconds": 11.201,
+      "pause_seconds": 50.44,
+      "publications": 2,
+      "rejections": 0,
+      "pointer_version": 2,
+      "pointer": {
+        "chunks": 230,
+        "coordinator": "A",
+        "distinct_pairs": 127857,
+        "epoch": 1,
+        "epoch_version": 1,
+        "frequency_sum": 879665,
+        "job_id": "zk-20261104T233351Z-unfenced",
+        "pairs_path": "s3://hh-lake/results/zk-20261104T233351Z-unfenced/epoch-1/pairs.csv",
+        "pointer_version": 0,
+        "sha256": "061511fc0f31e1c0c55f6fa008a64e3c8a7e6312af4b3bd9b5452d437659a4b4",
+        "source_rows": 229388
+      },
+      "accepted": [
+        {
+          "timestamp": "2026-11-04T23:34:52.203423+00:00",
+          "monotonic": 97775.911541875,
+          "pid": 70585,
+          "identity": "receiver",
+          "event": "publication_accepted",
+          "message": "записал результат",
+          "epoch": 2,
+          "coordinator": "B",
+          "pointer_version": 1,
+          "publication_id": "0ed2e2c1d23a4aab9f2c8f81347d3c26",
+          "pairs_path": "s3://hh-lake/results/zk-20261104T233351Z-unfenced/epoch-2/pairs.csv",
+          "sha256": "061511fc0f31e1c0c55f6fa008a64e3c8a7e6312af4b3bd9b5452d437659a4b4"
+        },
+        {
+          "timestamp": "2026-11-04T23:35:22.934394+00:00",
+          "monotonic": 97806.64259175,
+          "pid": 70585,
+          "identity": "receiver",
+          "event": "publication_accepted",
+          "message": "записал результат",
+          "epoch": 1,
+          "coordinator": "A",
+          "pointer_version": 2,
+          "publication_id": "fcc9da55713b45b9b8e84a8adc4d4109",
+          "pairs_path": "s3://hh-lake/results/zk-20261104T233351Z-unfenced/epoch-1/pairs.csv",
+          "sha256": "061511fc0f31e1c0c55f6fa008a64e3c8a7e6312af4b3bd9b5452d437659a4b4"
+        }
+      ],
+      "rejected": [],
+      "comparisons": [
+        {
+          "path": "s3://hh-lake/results/zk-20261104T233351Z-unfenced/epoch-1/pairs.csv",
+          "baseline": "s3://hh-lake/results/alias-mr-20261030T180112Z/pairs.csv",
+          "distinct_pairs": 127857,
+          "frequency_sum": 879665,
+          "missing": 0,
+          "extra": 0,
+          "matches": true
+        },
+        {
+          "path": "s3://hh-lake/results/zk-20261104T233351Z-unfenced/epoch-2/pairs.csv",
+          "baseline": "s3://hh-lake/results/alias-mr-20261030T180112Z/pairs.csv",
+          "distinct_pairs": 127857,
+          "frequency_sum": 879665,
+          "missing": 0,
+          "extra": 0,
+          "matches": true
+        }
+      ]
+    },
+    {
+      "job_id": "zk-20261104T233351Z-fenced",
+      "fencing": true,
+      "passed": true,
+      "session_timeout_ms": 10000,
+      "pause_checkpoint": 10,
+      "restored_checkpoint": 10,
+      "leader_change_seconds": 11.09,
+      "pause_seconds": 53.506,
+      "publications": 1,
+      "rejections": 1,
+      "pointer_version": 1,
+      "pointer": {
+        "chunks": 230,
+        "coordinator": "B",
+        "distinct_pairs": 127857,
+        "epoch": 2,
+        "epoch_version": 2,
+        "frequency_sum": 879665,
+        "job_id": "zk-20261104T233351Z-fenced",
+        "pairs_path": "s3://hh-lake/results/zk-20261104T233351Z-fenced/epoch-2/pairs.csv",
+        "pointer_version": 0,
+        "sha256": "061511fc0f31e1c0c55f6fa008a64e3c8a7e6312af4b3bd9b5452d437659a4b4",
+        "source_rows": 229388
+      },
+      "accepted": [
+        {
+          "timestamp": "2026-11-04T23:36:20.267525+00:00",
+          "monotonic": 97863.975899375,
+          "pid": 71312,
+          "identity": "receiver",
+          "event": "publication_accepted",
+          "message": "записал результат",
+          "epoch": 2,
+          "coordinator": "B",
+          "pointer_version": 1,
+          "publication_id": "8623fd79bc724ad0ab1944d3e67b6d6a",
+          "pairs_path": "s3://hh-lake/results/zk-20261104T233351Z-fenced/epoch-2/pairs.csv",
+          "sha256": "061511fc0f31e1c0c55f6fa008a64e3c8a7e6312af4b3bd9b5452d437659a4b4"
+        }
+      ],
+      "rejected": [
+        {
+          "timestamp": "2026-11-04T23:36:59.817939+00:00",
+          "monotonic": 97903.526492333,
+          "pid": 71312,
+          "identity": "receiver",
+          "event": "publication_rejected",
+          "message": "BadVersionError: устаревшая эпоха",
+          "epoch": 1,
+          "coordinator": "A",
+          "error": "BadVersionError"
+        }
+      ],
+      "comparisons": [
+        {
+          "path": "s3://hh-lake/results/zk-20261104T233351Z-fenced/epoch-1/pairs.csv",
+          "baseline": "s3://hh-lake/results/alias-mr-20261030T180112Z/pairs.csv",
+          "distinct_pairs": 127857,
+          "frequency_sum": 879665,
+          "missing": 0,
+          "extra": 0,
+          "matches": true
+        },
+        {
+          "path": "s3://hh-lake/results/zk-20261104T233351Z-fenced/epoch-2/pairs.csv",
+          "baseline": "s3://hh-lake/results/alias-mr-20261030T180112Z/pairs.csv",
+          "distinct_pairs": 127857,
+          "frequency_sum": 879665,
+          "missing": 0,
+          "extra": 0,
+          "matches": true
+        }
+      ]
+    }
+  ]
+}

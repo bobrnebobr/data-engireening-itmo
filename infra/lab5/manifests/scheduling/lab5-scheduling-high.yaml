@@ -1,0 +1,10 @@
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: lab5-scheduling-high
+  labels:
+    lab5-experiment: scheduling
+value: 2000
+globalDefault: false
+preemptionPolicy: PreemptLowerPriority
+description: Temporary lab5 worker2 scheduling experiment

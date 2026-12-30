@@ -1,0 +1,20 @@
+# Из корня проекта. Нужны Docker Compose, uv, redis-server и запущенный RustFS.
+# В .env укажи RUSTFS_ACCESS_KEY и RUSTFS_SECRET_KEY или ключи S3.
+# В hh-lake должны лежать исходный CSV и контрольный pairs.csv из ДЗ 3.
+uv sync --locked
+docker compose -f lab4/compose.yaml up -d --wait
+docker compose -f lab4/compose.yaml exec zk1 zkServer.sh status
+docker compose -f lab4/compose.yaml exec zk2 zkServer.sh status
+docker compose -f lab4/compose.yaml exec zk3 zkServer.sh status
+
+# Полный прогон с проверкой кворума, эфемерного узла и двумя сменами лидера.
+# Для RustFS из ДЗ 5 в отдельном терминале запусти make -C infra storage-forward.
+S3_ENDPOINT=http://127.0.0.1:19000 uv run python -m lab4.run_tests
+# На исходном стенде с портом 9000 переменную S3_ENDPOINT можно пропустить.
+
+# Отдельные проверки
+uv run python -m lab4.probe_ensemble
+S3_ENDPOINT=http://127.0.0.1:19000 uv run python -m lab4.run_tests --skip-infrastructure
+
+# Модульные тесты без внешних сервисов
+uv run python -m unittest discover -s tests -p test_lab4.py

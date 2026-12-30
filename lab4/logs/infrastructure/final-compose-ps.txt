@@ -1,0 +1,4 @@
+NAME                   IMAGE                    COMMAND                  SERVICE   CREATED         STATUS                        PORTS
+lab4-zookeeper-zk1-1   zookeeper:3.9.6-jre-17   "/docker-entrypoint.…"   zk1       3 minutes ago   Up About a minute (healthy)   127.0.0.1:12181->2181/tcp
+lab4-zookeeper-zk2-1   zookeeper:3.9.6-jre-17   "/docker-entrypoint.…"   zk2       3 minutes ago   Up 3 minutes (healthy)        127.0.0.1:12182->2181/tcp
+lab4-zookeeper-zk3-1   zookeeper:3.9.6-jre-17   "/docker-entrypoint.…"   zk3       3 minutes ago   Up About a minute (healthy)   127.0.0.1:12183->2181/tcp

@@ -1,0 +1,42 @@
+name: lab4-zookeeper
+x-zookeeper: &zookeeper
+  image: zookeeper:3.9.6-jre-17
+  restart: "no"
+  mem_limit: 384m
+  healthcheck:
+    test: ["CMD", "zkServer.sh", "status"]
+    interval: 5s
+    timeout: 5s
+    retries: 12
+services:
+  zk1:
+    <<: *zookeeper
+    hostname: zk1
+    environment:
+      ZOO_MY_ID: "1"
+      JVMFLAGS: "-Xms64m -Xmx192m"
+    ports: ["127.0.0.1:12181:2181"]
+    volumes: ["zk1-data:/data", "zk1-log:/datalog", "./config/zk1.cfg:/conf/zoo.cfg:ro"]
+  zk2:
+    <<: *zookeeper
+    hostname: zk2
+    environment:
+      ZOO_MY_ID: "2"
+      JVMFLAGS: "-Xms64m -Xmx192m"
+    ports: ["127.0.0.1:12182:2181"]
+    volumes: ["zk2-data:/data", "zk2-log:/datalog", "./config/zk2.cfg:/conf/zoo.cfg:ro"]
+  zk3:
+    <<: *zookeeper
+    hostname: zk3
+    environment:
+      ZOO_MY_ID: "3"
+      JVMFLAGS: "-Xms64m -Xmx192m"
+    ports: ["127.0.0.1:12183:2181"]
+    volumes: ["zk3-data:/data", "zk3-log:/datalog", "./config/zk3.cfg:/conf/zoo.cfg:ro"]
+volumes:
+  zk1-data:
+  zk1-log:
+  zk2-data:
+  zk2-log:
+  zk3-data:
+  zk3-log:

@@ -16,3 +16,9 @@ submission.json
 config/variant.json
 *.pdf
 *.log
+infra/.state/
+infra/.vagrant/
+infra/kubeconfig*
+infra/lab5/evidence/
+infra/lab5/logs/
+lab4/logs/

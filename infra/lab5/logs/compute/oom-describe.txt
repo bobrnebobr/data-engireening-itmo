@@ -1,0 +1,76 @@
+Name:             lab5-20261207t225532z-oom-chkz7
+Namespace:        lab5-compute
+Priority:         0
+Service Account:  default
+Node:             worker2/192.168.56.22
+Start Time:       Tue, 08 Dec 2026 01:55:32 +0300
+Labels:           app=lab5-compute
+                  batch.kubernetes.io/controller-uid=8b293bff-0d57-4b31-af7a-7ec3544b9d0d
+                  batch.kubernetes.io/job-name=lab5-20261207t225532z-oom
+                  controller-uid=8b293bff-0d57-4b31-af7a-7ec3544b9d0d
+                  job-name=lab5-20261207t225532z-oom
+                  lab5-run=lab5-20261207t225532z
+Annotations:      <none>
+Status:           Failed
+SeccompProfile:   RuntimeDefault
+IP:               10.42.1.11
+IPs:
+  IP:           10.42.1.11
+Controlled By:  Job/lab5-20261207t225532z-oom
+Containers:
+  analytics:
+    Container ID:  containerd://6aff5b082ba2cd5ecdf98401727783c009e501a5d8e95ef33334c496f397b6ec
+    Image:         docker.io/library/lab5-analytics:20261208-v1
+    Image ID:      sha256:4de9f96c3e46ffe8fda84ef58dd3bde32e3c4a5cddcbb5a2082ed8cc26d034bc
+    Port:          <none>
+    Host Port:     <none>
+    Args:
+      single
+      --run-id
+      lab5-20261207t225532z-oom
+    State:          Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Tue, 08 Dec 2026 01:55:33 +0300
+      Finished:     Tue, 08 Dec 2026 01:55:33 +0300
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     1
+      memory:  32Mi
+    Requests:
+      cpu:     500m
+      memory:  32Mi
+    Environment:
+      S3_ENDPOINT:         http://rustfs.data-lab.svc.cluster.local:9000
+      S3_BUCKET:           hh-lake
+      S3_INPUT_KEY:        it_vacancies_2024.csv
+      S3_REGION:           us-east-1
+      POLARS_MAX_THREADS:  1
+      S3_ACCESS_KEY:       <set to the key 'access-key' in secret 'rustfs-credentials'>  Optional: false
+      S3_SECRET_KEY:       <set to the key 'secret-key' in secret 'rustfs-credentials'>  Optional: false
+    Mounts:
+      /tmp from tmp (rw)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   False 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  tmp:
+    Type:        EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:      
+    SizeLimit:   1Gi
+QoS Class:       Burstable
+Node-Selectors:  kubernetes.io/hostname=worker2
+Tolerations:     node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                 node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  4s    default-scheduler  Successfully assigned lab5-compute/lab5-20261207t225532z-oom-chkz7 to worker2
+  Normal  Pulled     4s    kubelet            spec.containers{analytics}: Container image "docker.io/library/lab5-analytics:20261208-v1" already present on machine and can be accessed by the pod
+  Normal  Created    4s    kubelet            spec.containers{analytics}: Container created
+  Normal  Started    4s    kubelet            spec.containers{analytics}: Container started

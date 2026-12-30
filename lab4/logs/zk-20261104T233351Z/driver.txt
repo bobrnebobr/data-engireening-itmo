@@ -1,0 +1,5 @@
+unfenced: A paused after 10 chunks
+{"fencing": false, "leader_change_seconds": 11.201, "pause_seconds": 50.44, "publications": 2, "rejections": 0, "pointer_version": 2, "restored_checkpoint": 10}
+fenced: A paused after 10 chunks
+{"fencing": true, "leader_change_seconds": 11.09, "pause_seconds": 53.506, "publications": 1, "rejections": 1, "pointer_version": 1, "restored_checkpoint": 10}
+ALL SCENARIOS PASSED: lab4/logs/zk-20261104T233351Z

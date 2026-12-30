@@ -1,0 +1,4 @@
+{"timestamp": "2026-11-04T23:33:03.820742+00:00", "monotonic": 97667.528799791, "pid": 70095, "identity": "A", "event": "session_state", "state": "CONNECTED"}
+{"timestamp": "2026-11-04T23:33:03.858319+00:00", "monotonic": 97667.566070583, "pid": 70095, "identity": "A", "event": "candidate_created", "candidate": "/vacancy-lab4/jobs/zk-20261104T233256Z-unfenced/election/candidate-0000000000", "session_timeout_ms": 10000}
+{"timestamp": "2026-11-04T23:33:03.867567+00:00", "monotonic": 97667.575318208, "pid": 70095, "identity": "A", "event": "coordinator_error", "error": "AttributeError", "message": "'NoneType' object has no attribute 'check'"}
+{"timestamp": "2026-11-04T23:33:03.874873+00:00", "monotonic": 97667.582625625, "pid": 70095, "identity": "A", "event": "session_state", "state": "LOST"}

@@ -1,0 +1,1403 @@
+{
+  "started_at": "2026-12-07T22:55:32.711443+00:00",
+  "image": "docker.io/library/lab5-analytics:20261208-v1",
+  "namespace": "lab5-compute",
+  "run_prefix": "lab5-20261207t225532z",
+  "source": {
+    "bucket": "hh-lake",
+    "key": "it_vacancies_2024.csv",
+    "sha256": "303db922b541e4440906f5a7e8be32fb55e8808f950ffddb8c272f1548212a65",
+    "bytes": 847619384,
+    "rows": 229388,
+    "matched_analyst_rows": 46261,
+    "matched_analyst_with_skills_rows": 28930,
+    "filter": "name.casefold() contains аналитик or analyst"
+  },
+  "oom": {
+    "limit_mib": 32,
+    "reason": "OOMKilled",
+    "exit_code": 137
+  },
+  "memory_tuning": {
+    "profile_limit_mib": 512,
+    "profile_peak_bytes": 134221824,
+    "headroom_factor": 1.35,
+    "rounding_mib": 16,
+    "formula": "ceil((cgroup_memory_peak_bytes / 1048576) * 1.35 / 16) * 16",
+    "selected_limit_mib": 176
+  },
+  "single_csv": {
+    "file": "single-pairs.csv",
+    "sha256": "061511fc0f31e1c0c55f6fa008a64e3c8a7e6312af4b3bd9b5452d437659a4b4",
+    "bytes": 7716860,
+    "distinct_pairs": 127857,
+    "top10": [
+      {
+        "skill_1": "bpmn",
+        "skill_2": "uml",
+        "count": 3860
+      },
+      {
+        "skill_1": "bpmn",
+        "skill_2": "sql",
+        "count": 2955
+      },
+      {
+        "skill_1": "sql",
+        "skill_2": "uml",
+        "count": 2682
+      },
+      {
+        "skill_1": "python",
+        "skill_2": "sql",
+        "count": 2516
+      },
+      {
+        "skill_1": "sql",
+        "skill_2": "системный анализ",
+        "count": 2446
+      },
+      {
+        "skill_1": "анализ данных",
+        "skill_2": "аналитическое мышление",
+        "count": 2257
+      },
+      {
+        "skill_1": "bpmn",
+        "skill_2": "системный анализ",
+        "count": 2243
+      },
+      {
+        "skill_1": "uml",
+        "skill_2": "системный анализ",
+        "count": 2070
+      },
+      {
+        "skill_1": "sql",
+        "skill_2": "аналитическое мышление",
+        "count": 1975
+      },
+      {
+        "skill_1": "bpmn",
+        "skill_2": "бизнес-анализ",
+        "count": 1903
+      }
+    ]
+  },
+  "parallel_csv": {
+    "file": "parallel-pairs.csv",
+    "sha256": "061511fc0f31e1c0c55f6fa008a64e3c8a7e6312af4b3bd9b5452d437659a4b4",
+    "bytes": 7716860,
+    "distinct_pairs": 127857,
+    "top10": [
+      {
+        "skill_1": "bpmn",
+        "skill_2": "uml",
+        "count": 3860
+      },
+      {
+        "skill_1": "bpmn",
+        "skill_2": "sql",
+        "count": 2955
+      },
+      {
+        "skill_1": "sql",
+        "skill_2": "uml",
+        "count": 2682
+      },
+      {
+        "skill_1": "python",
+        "skill_2": "sql",
+        "count": 2516
+      },
+      {
+        "skill_1": "sql",
+        "skill_2": "системный анализ",
+        "count": 2446
+      },
+      {
+        "skill_1": "анализ данных",
+        "skill_2": "аналитическое мышление",
+        "count": 2257
+      },
+      {
+        "skill_1": "bpmn",
+        "skill_2": "системный анализ",
+        "count": 2243
+      },
+      {
+        "skill_1": "uml",
+        "skill_2": "системный анализ",
+        "count": 2070
+      },
+      {
+        "skill_1": "sql",
+        "skill_2": "аналитическое мышление",
+        "count": 1975
+      },
+      {
+        "skill_1": "bpmn",
+        "skill_2": "бизнес-анализ",
+        "count": 1903
+      }
+    ]
+  },
+  "map_parallelism": {
+    "completion_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "parallelism": 2,
+    "nodes": [
+      "worker1",
+      "worker2"
+    ],
+    "overlap_across_workers": true,
+    "intervals": [
+      {
+        "pod": "lab5-20261207t225532z-map-0-vpjl4",
+        "node": "worker2",
+        "index": "0",
+        "started_at": "2026-12-07T22:56:21Z",
+        "finished_at": "2026-12-07T22:56:23Z",
+        "reason": "Completed",
+        "exit_code": 0
+      },
+      {
+        "pod": "lab5-20261207t225532z-map-1-gznfk",
+        "node": "worker1",
+        "index": "1",
+        "started_at": "2026-12-07T22:56:21Z",
+        "finished_at": "2026-12-07T22:56:24Z",
+        "reason": "Completed",
+        "exit_code": 0
+      },
+      {
+        "pod": "lab5-20261207t225532z-map-2-97lp4",
+        "node": "worker2",
+        "index": "2",
+        "started_at": "2026-12-07T22:56:27Z",
+        "finished_at": "2026-12-07T22:56:29Z",
+        "reason": "Completed",
+        "exit_code": 0
+      },
+      {
+        "pod": "lab5-20261207t225532z-map-3-78tzp",
+        "node": "worker1",
+        "index": "3",
+        "started_at": "2026-12-07T22:56:27Z",
+        "finished_at": "2026-12-07T22:56:29Z",
+        "reason": "Completed",
+        "exit_code": 0
+      }
+    ]
+  },
+  "comparison": {
+    "lab3_top10_match": true,
+    "full_csv_sha256_match": true,
+    "full_pair_counts_single_parallel_match": true,
+    "top10": [
+      {
+        "skill_1": "bpmn",
+        "skill_2": "uml",
+        "count": 3860
+      },
+      {
+        "skill_1": "bpmn",
+        "skill_2": "sql",
+        "count": 2955
+      },
+      {
+        "skill_1": "sql",
+        "skill_2": "uml",
+        "count": 2682
+      },
+      {
+        "skill_1": "python",
+        "skill_2": "sql",
+        "count": 2516
+      },
+      {
+        "skill_1": "sql",
+        "skill_2": "системный анализ",
+        "count": 2446
+      },
+      {
+        "skill_1": "анализ данных",
+        "skill_2": "аналитическое мышление",
+        "count": 2257
+      },
+      {
+        "skill_1": "bpmn",
+        "skill_2": "системный анализ",
+        "count": 2243
+      },
+      {
+        "skill_1": "uml",
+        "skill_2": "системный анализ",
+        "count": 2070
+      },
+      {
+        "skill_1": "sql",
+        "skill_2": "аналитическое мышление",
+        "count": 1975
+      },
+      {
+        "skill_1": "bpmn",
+        "skill_2": "бизнес-анализ",
+        "count": 1903
+      }
+    ],
+    "pair_counts_sha256": "8ee5d6bc74f3a8a24fdd527cbef0d0ccdd84bd883eae20c1c526a38f2c6bd26d"
+  },
+  "complete": true,
+  "finished_at": "2026-12-07T22:56:41.156972+00:00",
+  "jobs": {
+    "oom": {
+      "name": "lab5-20261207t225532z-oom",
+      "runner_events": [],
+      "intervals": [
+        {
+          "pod": "lab5-20261207t225532z-oom-chkz7",
+          "node": "worker2",
+          "index": null,
+          "started_at": "2026-12-07T22:55:33Z",
+          "finished_at": "2026-12-07T22:55:33Z",
+          "reason": "OOMKilled",
+          "exit_code": 137
+        }
+      ],
+      "terminations": [
+        {
+          "containerID": "containerd://6aff5b082ba2cd5ecdf98401727783c009e501a5d8e95ef33334c496f397b6ec",
+          "exitCode": 137,
+          "finishedAt": "2026-12-07T22:55:33Z",
+          "reason": "OOMKilled",
+          "startedAt": "2026-12-07T22:55:33Z"
+        }
+      ],
+      "conditions": [
+        {
+          "lastProbeTime": "2026-12-07T22:55:35Z",
+          "lastTransitionTime": "2026-12-07T22:55:35Z",
+          "message": "Job has reached the specified backoff limit",
+          "reason": "BackoffLimitExceeded",
+          "status": "True",
+          "type": "FailureTarget"
+        },
+        {
+          "lastProbeTime": "2026-12-07T22:55:35Z",
+          "lastTransitionTime": "2026-12-07T22:55:35Z",
+          "message": "Job has reached the specified backoff limit",
+          "reason": "BackoffLimitExceeded",
+          "status": "True",
+          "type": "Failed"
+        }
+      ]
+    },
+    "profile": {
+      "name": "lab5-20261207t225532z-profile",
+      "runner_events": [
+        {
+          "event": "started",
+          "command": "single",
+          "run_id": "lab5-20261207t225532z-profile",
+          "scope": "analyst skill pairs only",
+          "hostname": "lab5-20261207t225532z-profile-2vzzk",
+          "skill_aliases_sha256": "4cc0e8ec6b494afbbc69b8e41d5ac44133d9c52d2c350dd42ffb754b6ddade6e"
+        },
+        {
+          "event": "result",
+          "run_id": "lab5-20261207t225532z-profile",
+          "vacancies_read": 229388,
+          "matched_vacancies": 46261,
+          "chunks": 230,
+          "input_key": "it_vacancies_2024.csv",
+          "input_sha256": "303db922b541e4440906f5a7e8be32fb55e8808f950ffddb8c272f1548212a65",
+          "input_bytes": 847619384,
+          "scope": "analyst skill pairs only",
+          "skill_aliases_sha256": "4cc0e8ec6b494afbbc69b8e41d5ac44133d9c52d2c350dd42ffb754b6ddade6e",
+          "distinct_pairs": 127857,
+          "pair_occurrences": 879665,
+          "pair_counts_sha256": "8ee5d6bc74f3a8a24fdd527cbef0d0ccdd84bd883eae20c1c526a38f2c6bd26d",
+          "top10_pairs": [
+            {
+              "skills": [
+                "bpmn",
+                "uml"
+              ],
+              "count": 3860
+            },
+            {
+              "skills": [
+                "bpmn",
+                "sql"
+              ],
+              "count": 2955
+            },
+            {
+              "skills": [
+                "sql",
+                "uml"
+              ],
+              "count": 2682
+            },
+            {
+              "skills": [
+                "python",
+                "sql"
+              ],
+              "count": 2516
+            },
+            {
+              "skills": [
+                "sql",
+                "системный анализ"
+              ],
+              "count": 2446
+            },
+            {
+              "skills": [
+                "анализ данных",
+                "аналитическое мышление"
+              ],
+              "count": 2257
+            },
+            {
+              "skills": [
+                "bpmn",
+                "системный анализ"
+              ],
+              "count": 2243
+            },
+            {
+              "skills": [
+                "uml",
+                "системный анализ"
+              ],
+              "count": 2070
+            },
+            {
+              "skills": [
+                "sql",
+                "аналитическое мышление"
+              ],
+              "count": 1975
+            },
+            {
+              "skills": [
+                "bpmn",
+                "бизнес-анализ"
+              ],
+              "count": 1903
+            }
+          ],
+          "output": {
+            "singles": "s3://hh-lake/lab5/results/lab5-20261207t225532z-profile/singles.csv",
+            "pairs": "s3://hh-lake/lab5/results/lab5-20261207t225532z-profile/pairs.csv",
+            "triples": "s3://hh-lake/lab5/results/lab5-20261207t225532z-profile/triples.csv"
+          },
+          "telemetry": {
+            "elapsed_seconds": 12.732376,
+            "process_peak_rss_bytes": 164761600,
+            "cgroup_memory_peak_bytes": 134221824,
+            "cgroup_memory_current_bytes": 124809216,
+            "cgroup_memory_limit_bytes": 536870912
+          }
+        }
+      ],
+      "intervals": [
+        {
+          "pod": "lab5-20261207t225532z-profile-2vzzk",
+          "node": "worker2",
+          "index": null,
+          "started_at": "2026-12-07T22:55:37Z",
+          "finished_at": "2026-12-07T22:55:51Z",
+          "reason": "Completed",
+          "exit_code": 0
+        }
+      ],
+      "terminations": [
+        {
+          "containerID": "containerd://c782f0f7c20712521bb79704fb8fe46e7b3eb5d3c7fb93f849e89a8623f52c3b",
+          "exitCode": 0,
+          "finishedAt": "2026-12-07T22:55:51Z",
+          "reason": "Completed",
+          "startedAt": "2026-12-07T22:55:37Z"
+        }
+      ],
+      "conditions": [
+        {
+          "lastProbeTime": "2026-12-07T22:55:53Z",
+          "lastTransitionTime": "2026-12-07T22:55:53Z",
+          "message": "Reached expected number of succeeded pods",
+          "reason": "CompletionsReached",
+          "status": "True",
+          "type": "SuccessCriteriaMet"
+        },
+        {
+          "lastProbeTime": "2026-12-07T22:55:53Z",
+          "lastTransitionTime": "2026-12-07T22:55:53Z",
+          "message": "Reached expected number of succeeded pods",
+          "reason": "CompletionsReached",
+          "status": "True",
+          "type": "Complete"
+        }
+      ]
+    },
+    "tuned": {
+      "name": "lab5-20261207t225532z-tuned",
+      "runner_events": [
+        {
+          "event": "started",
+          "command": "single",
+          "run_id": "lab5-20261207t225532z-tuned",
+          "scope": "analyst skill pairs only",
+          "hostname": "lab5-20261207t225532z-tuned-66xpx",
+          "skill_aliases_sha256": "4cc0e8ec6b494afbbc69b8e41d5ac44133d9c52d2c350dd42ffb754b6ddade6e"
+        },
+        {
+          "event": "result",
+          "run_id": "lab5-20261207t225532z-tuned",
+          "vacancies_read": 229388,
+          "matched_vacancies": 46261,
+          "chunks": 230,
+          "input_key": "it_vacancies_2024.csv",
+          "input_sha256": "303db922b541e4440906f5a7e8be32fb55e8808f950ffddb8c272f1548212a65",
+          "input_bytes": 847619384,
+          "scope": "analyst skill pairs only",
+          "skill_aliases_sha256": "4cc0e8ec6b494afbbc69b8e41d5ac44133d9c52d2c350dd42ffb754b6ddade6e",
+          "distinct_pairs": 127857,
+          "pair_occurrences": 879665,
+          "pair_counts_sha256": "8ee5d6bc74f3a8a24fdd527cbef0d0ccdd84bd883eae20c1c526a38f2c6bd26d",
+          "top10_pairs": [
+            {
+              "skills": [
+                "bpmn",
+                "uml"
+              ],
+              "count": 3860
+            },
+            {
+              "skills": [
+                "bpmn",
+                "sql"
+              ],
+              "count": 2955
+            },
+            {
+              "skills": [
+                "sql",
+                "uml"
+              ],
+              "count": 2682
+            },
+            {
+              "skills": [
+                "python",
+                "sql"
+              ],
+              "count": 2516
+            },
+            {
+              "skills": [
+                "sql",
+                "системный анализ"
+              ],
+              "count": 2446
+            },
+            {
+              "skills": [
+                "анализ данных",
+                "аналитическое мышление"
+              ],
+              "count": 2257
+            },
+            {
+              "skills": [
+                "bpmn",
+                "системный анализ"
+              ],
+              "count": 2243
+            },
+            {
+              "skills": [
+                "uml",
+                "системный анализ"
+              ],
+              "count": 2070
+            },
+            {
+              "skills": [
+                "sql",
+                "аналитическое мышление"
+              ],
+              "count": 1975
+            },
+            {
+              "skills": [
+                "bpmn",
+                "бизнес-анализ"
+              ],
+              "count": 1903
+            }
+          ],
+          "output": {
+            "singles": "s3://hh-lake/lab5/results/lab5-20261207t225532z-tuned/singles.csv",
+            "pairs": "s3://hh-lake/lab5/results/lab5-20261207t225532z-tuned/pairs.csv",
+            "triples": "s3://hh-lake/lab5/results/lab5-20261207t225532z-tuned/triples.csv"
+          },
+          "telemetry": {
+            "elapsed_seconds": 10.332471,
+            "process_peak_rss_bytes": 163581952,
+            "cgroup_memory_peak_bytes": 134676480,
+            "cgroup_memory_current_bytes": 124334080,
+            "cgroup_memory_limit_bytes": 184549376
+          }
+        }
+      ],
+      "intervals": [
+        {
+          "pod": "lab5-20261207t225532z-tuned-66xpx",
+          "node": "worker2",
+          "index": null,
+          "started_at": "2026-12-07T22:55:55Z",
+          "finished_at": "2026-12-07T22:56:06Z",
+          "reason": "Completed",
+          "exit_code": 0
+        }
+      ],
+      "terminations": [
+        {
+          "containerID": "containerd://39ec0678c6cc9a08645d4ae6f6ba2294e631afb8c7c2ff44c2a0677080805e1b",
+          "exitCode": 0,
+          "finishedAt": "2026-12-07T22:56:06Z",
+          "reason": "Completed",
+          "startedAt": "2026-12-07T22:55:55Z"
+        }
+      ],
+      "conditions": [
+        {
+          "lastProbeTime": "2026-12-07T22:56:08Z",
+          "lastTransitionTime": "2026-12-07T22:56:08Z",
+          "message": "Reached expected number of succeeded pods",
+          "reason": "CompletionsReached",
+          "status": "True",
+          "type": "SuccessCriteriaMet"
+        },
+        {
+          "lastProbeTime": "2026-12-07T22:56:08Z",
+          "lastTransitionTime": "2026-12-07T22:56:08Z",
+          "message": "Reached expected number of succeeded pods",
+          "reason": "CompletionsReached",
+          "status": "True",
+          "type": "Complete"
+        }
+      ]
+    },
+    "prepare": {
+      "name": "lab5-20261207t225532z-prepare",
+      "runner_events": [
+        {
+          "event": "started",
+          "command": "prepare",
+          "run_id": "lab5-20261207t225532z-parallel",
+          "scope": "analyst skill pairs only",
+          "hostname": "lab5-20261207t225532z-prepare-fv4s8",
+          "skill_aliases_sha256": "4cc0e8ec6b494afbbc69b8e41d5ac44133d9c52d2c350dd42ffb754b6ddade6e"
+        },
+        {
+          "event": "partition_uploaded",
+          "index": 0,
+          "file": "part-00000.csv",
+          "rows": 58000,
+          "sha256": "a8f8d479d9df10aac01a79b88c3621d3aad5ae26342f54afd306ccbb63f3ebd8",
+          "bytes": 9679156,
+          "key": "lab5/lab5-20261207t225532z-parallel/inputs/part-00000.csv"
+        },
+        {
+          "event": "partition_uploaded",
+          "index": 1,
+          "file": "part-00001.csv",
+          "rows": 57388,
+          "sha256": "9462d899d27359b4888f0b66f9d187e43f00bc2b5f48b71c068a7a9f6426af36",
+          "bytes": 9483794,
+          "key": "lab5/lab5-20261207t225532z-parallel/inputs/part-00001.csv"
+        },
+        {
+          "event": "partition_uploaded",
+          "index": 2,
+          "file": "part-00002.csv",
+          "rows": 57000,
+          "sha256": "b216ab46652b1df03cb634767035ba65003d8c64a7c16d42b694e99018485857",
+          "bytes": 9409022,
+          "key": "lab5/lab5-20261207t225532z-parallel/inputs/part-00002.csv"
+        },
+        {
+          "event": "partition_uploaded",
+          "index": 3,
+          "file": "part-00003.csv",
+          "rows": 57000,
+          "sha256": "aedcc2531a766cc32ebddd86d168d6f35ac4bc4518d1c6fe8eb5f8e4155a1152",
+          "bytes": 9409498,
+          "key": "lab5/lab5-20261207t225532z-parallel/inputs/part-00003.csv"
+        },
+        {
+          "event": "prepared",
+          "total_rows": 229388,
+          "partitions": [
+            {
+              "index": 0,
+              "file": "part-00000.csv",
+              "rows": 58000,
+              "sha256": "a8f8d479d9df10aac01a79b88c3621d3aad5ae26342f54afd306ccbb63f3ebd8",
+              "bytes": 9679156,
+              "key": "lab5/lab5-20261207t225532z-parallel/inputs/part-00000.csv"
+            },
+            {
+              "index": 1,
+              "file": "part-00001.csv",
+              "rows": 57388,
+              "sha256": "9462d899d27359b4888f0b66f9d187e43f00bc2b5f48b71c068a7a9f6426af36",
+              "bytes": 9483794,
+              "key": "lab5/lab5-20261207t225532z-parallel/inputs/part-00001.csv"
+            },
+            {
+              "index": 2,
+              "file": "part-00002.csv",
+              "rows": 57000,
+              "sha256": "b216ab46652b1df03cb634767035ba65003d8c64a7c16d42b694e99018485857",
+              "bytes": 9409022,
+              "key": "lab5/lab5-20261207t225532z-parallel/inputs/part-00002.csv"
+            },
+            {
+              "index": 3,
+              "file": "part-00003.csv",
+              "rows": 57000,
+              "sha256": "aedcc2531a766cc32ebddd86d168d6f35ac4bc4518d1c6fe8eb5f8e4155a1152",
+              "bytes": 9409498,
+              "key": "lab5/lab5-20261207t225532z-parallel/inputs/part-00003.csv"
+            }
+          ],
+          "run_id": "lab5-20261207t225532z-parallel",
+          "source_bucket": "hh-lake",
+          "source_key": "it_vacancies_2024.csv",
+          "source_sha256": "303db922b541e4440906f5a7e8be32fb55e8808f950ffddb8c272f1548212a65",
+          "source_bytes": 847619384,
+          "skill_aliases_sha256": "4cc0e8ec6b494afbbc69b8e41d5ac44133d9c52d2c350dd42ffb754b6ddade6e",
+          "partition_method": "logical CSV records in round-robin blocks of 1000",
+          "projected_columns": [
+            "vacancy_id",
+            "name",
+            "key_skills"
+          ],
+          "telemetry": {
+            "elapsed_seconds": 5.474825,
+            "process_peak_rss_bytes": 75161600,
+            "cgroup_memory_peak_bytes": 92463104,
+            "cgroup_memory_current_bytes": 90001408,
+            "cgroup_memory_limit_bytes": 536870912
+          }
+        }
+      ],
+      "intervals": [
+        {
+          "pod": "lab5-20261207t225532z-prepare-fv4s8",
+          "node": "worker2",
+          "index": null,
+          "started_at": "2026-12-07T22:56:10Z",
+          "finished_at": "2026-12-07T22:56:16Z",
+          "reason": "Completed",
+          "exit_code": 0
+        }
+      ],
+      "terminations": [
+        {
+          "containerID": "containerd://590dcd33a415a12133d69cc7fee9794b55dbb0e9f401613c61b6bcd7e9b59e30",
+          "exitCode": 0,
+          "finishedAt": "2026-12-07T22:56:16Z",
+          "reason": "Completed",
+          "startedAt": "2026-12-07T22:56:10Z"
+        }
+      ],
+      "conditions": [
+        {
+          "lastProbeTime": "2026-12-07T22:56:19Z",
+          "lastTransitionTime": "2026-12-07T22:56:19Z",
+          "message": "Reached expected number of succeeded pods",
+          "reason": "CompletionsReached",
+          "status": "True",
+          "type": "SuccessCriteriaMet"
+        },
+        {
+          "lastProbeTime": "2026-12-07T22:56:19Z",
+          "lastTransitionTime": "2026-12-07T22:56:19Z",
+          "message": "Reached expected number of succeeded pods",
+          "reason": "CompletionsReached",
+          "status": "True",
+          "type": "Complete"
+        }
+      ]
+    },
+    "map": {
+      "name": "lab5-20261207t225532z-map",
+      "runner_events": [
+        {
+          "event": "started",
+          "command": "map",
+          "run_id": "lab5-20261207t225532z-parallel",
+          "scope": "analyst skill pairs only",
+          "hostname": "lab5-20261207t225532z-map-0",
+          "skill_aliases_sha256": "4cc0e8ec6b494afbbc69b8e41d5ac44133d9c52d2c350dd42ffb754b6ddade6e"
+        },
+        {
+          "event": "mapped",
+          "run_id": "lab5-20261207t225532z-parallel",
+          "part_index": 0,
+          "partial_key": "lab5/lab5-20261207t225532z-parallel/partials/part-00000.jsonl",
+          "vacancies_read": 58000,
+          "matched_vacancies": 11593,
+          "chunks": 58,
+          "input_key": "lab5/lab5-20261207t225532z-parallel/inputs/part-00000.csv",
+          "input_sha256": "a8f8d479d9df10aac01a79b88c3621d3aad5ae26342f54afd306ccbb63f3ebd8",
+          "input_bytes": 9679156,
+          "scope": "analyst skill pairs only",
+          "skill_aliases_sha256": "4cc0e8ec6b494afbbc69b8e41d5ac44133d9c52d2c350dd42ffb754b6ddade6e",
+          "distinct_pairs": 58860,
+          "pair_occurrences": 217499,
+          "pair_counts_sha256": "95c64140d58dbded129af420a5349c9b075d8bf05484c514715a478e253fc29e",
+          "top10_pairs": [
+            {
+              "skills": [
+                "bpmn",
+                "uml"
+              ],
+              "count": 960
+            },
+            {
+              "skills": [
+                "bpmn",
+                "sql"
+              ],
+              "count": 725
+            },
+            {
+              "skills": [
+                "sql",
+                "uml"
+              ],
+              "count": 641
+            },
+            {
+              "skills": [
+                "python",
+                "sql"
+              ],
+              "count": 632
+            },
+            {
+              "skills": [
+                "bpmn",
+                "системный анализ"
+              ],
+              "count": 562
+            },
+            {
+              "skills": [
+                "sql",
+                "системный анализ"
+              ],
+              "count": 560
+            },
+            {
+              "skills": [
+                "анализ данных",
+                "аналитическое мышление"
+              ],
+              "count": 548
+            },
+            {
+              "skills": [
+                "аналитическое мышление",
+                "работа с большим объемом информации"
+              ],
+              "count": 509
+            },
+            {
+              "skills": [
+                "uml",
+                "системный анализ"
+              ],
+              "count": 505
+            },
+            {
+              "skills": [
+                "sql",
+                "аналитическое мышление"
+              ],
+              "count": 489
+            }
+          ],
+          "telemetry": {
+            "elapsed_seconds": 1.713248,
+            "process_peak_rss_bytes": 100167680,
+            "cgroup_memory_peak_bytes": 80293888,
+            "cgroup_memory_current_bytes": 73854976,
+            "cgroup_memory_limit_bytes": 184549376
+          }
+        },
+        {
+          "event": "started",
+          "command": "map",
+          "run_id": "lab5-20261207t225532z-parallel",
+          "scope": "analyst skill pairs only",
+          "hostname": "lab5-20261207t225532z-map-1",
+          "skill_aliases_sha256": "4cc0e8ec6b494afbbc69b8e41d5ac44133d9c52d2c350dd42ffb754b6ddade6e"
+        },
+        {
+          "event": "mapped",
+          "run_id": "lab5-20261207t225532z-parallel",
+          "part_index": 1,
+          "partial_key": "lab5/lab5-20261207t225532z-parallel/partials/part-00001.jsonl",
+          "vacancies_read": 57388,
+          "matched_vacancies": 11520,
+          "chunks": 58,
+          "input_key": "lab5/lab5-20261207t225532z-parallel/inputs/part-00001.csv",
+          "input_sha256": "9462d899d27359b4888f0b66f9d187e43f00bc2b5f48b71c068a7a9f6426af36",
+          "input_bytes": 9483794,
+          "scope": "analyst skill pairs only",
+          "skill_aliases_sha256": "4cc0e8ec6b494afbbc69b8e41d5ac44133d9c52d2c350dd42ffb754b6ddade6e",
+          "distinct_pairs": 58272,
+          "pair_occurrences": 219456,
+          "pair_counts_sha256": "d06155c201bd0121e60cbeee29e40f6dd695267480c129d79d34657a917c45cd",
+          "top10_pairs": [
+            {
+              "skills": [
+                "bpmn",
+                "uml"
+              ],
+              "count": 900
+            },
+            {
+              "skills": [
+                "bpmn",
+                "sql"
+              ],
+              "count": 692
+            },
+            {
+              "skills": [
+                "python",
+                "sql"
+              ],
+              "count": 639
+            },
+            {
+              "skills": [
+                "sql",
+                "uml"
+              ],
+              "count": 634
+            },
+            {
+              "skills": [
+                "sql",
+                "системный анализ"
+              ],
+              "count": 592
+            },
+            {
+              "skills": [
+                "анализ данных",
+                "аналитическое мышление"
+              ],
+              "count": 572
+            },
+            {
+              "skills": [
+                "bpmn",
+                "системный анализ"
+              ],
+              "count": 537
+            },
+            {
+              "skills": [
+                "uml",
+                "системный анализ"
+              ],
+              "count": 491
+            },
+            {
+              "skills": [
+                "sql",
+                "аналитическое мышление"
+              ],
+              "count": 482
+            },
+            {
+              "skills": [
+                "bpmn",
+                "бизнес-анализ"
+              ],
+              "count": 481
+            }
+          ],
+          "telemetry": {
+            "elapsed_seconds": 1.722254,
+            "process_peak_rss_bytes": 101240832,
+            "cgroup_memory_peak_bytes": 117288960,
+            "cgroup_memory_current_bytes": 111071232,
+            "cgroup_memory_limit_bytes": 184549376
+          }
+        },
+        {
+          "event": "started",
+          "command": "map",
+          "run_id": "lab5-20261207t225532z-parallel",
+          "scope": "analyst skill pairs only",
+          "hostname": "lab5-20261207t225532z-map-2",
+          "skill_aliases_sha256": "4cc0e8ec6b494afbbc69b8e41d5ac44133d9c52d2c350dd42ffb754b6ddade6e"
+        },
+        {
+          "event": "mapped",
+          "run_id": "lab5-20261207t225532z-parallel",
+          "part_index": 2,
+          "partial_key": "lab5/lab5-20261207t225532z-parallel/partials/part-00002.jsonl",
+          "vacancies_read": 57000,
+          "matched_vacancies": 11395,
+          "chunks": 57,
+          "input_key": "lab5/lab5-20261207t225532z-parallel/inputs/part-00002.csv",
+          "input_sha256": "b216ab46652b1df03cb634767035ba65003d8c64a7c16d42b694e99018485857",
+          "input_bytes": 9409022,
+          "scope": "analyst skill pairs only",
+          "skill_aliases_sha256": "4cc0e8ec6b494afbbc69b8e41d5ac44133d9c52d2c350dd42ffb754b6ddade6e",
+          "distinct_pairs": 57412,
+          "pair_occurrences": 218351,
+          "pair_counts_sha256": "f9285bb76294d93832e292dc7a27520c6c7dbc1bb6ef375da2bd8f89b7441ae3",
+          "top10_pairs": [
+            {
+              "skills": [
+                "bpmn",
+                "uml"
+              ],
+              "count": 1011
+            },
+            {
+              "skills": [
+                "bpmn",
+                "sql"
+              ],
+              "count": 762
+            },
+            {
+              "skills": [
+                "sql",
+                "uml"
+              ],
+              "count": 684
+            },
+            {
+              "skills": [
+                "sql",
+                "системный анализ"
+              ],
+              "count": 657
+            },
+            {
+              "skills": [
+                "python",
+                "sql"
+              ],
+              "count": 624
+            },
+            {
+              "skills": [
+                "bpmn",
+                "системный анализ"
+              ],
+              "count": 572
+            },
+            {
+              "skills": [
+                "uml",
+                "системный анализ"
+              ],
+              "count": 549
+            },
+            {
+              "skills": [
+                "анализ данных",
+                "аналитическое мышление"
+              ],
+              "count": 535
+            },
+            {
+              "skills": [
+                "bpmn",
+                "бизнес-анализ"
+              ],
+              "count": 500
+            },
+            {
+              "skills": [
+                "sql",
+                "аналитическое мышление"
+              ],
+              "count": 497
+            }
+          ],
+          "telemetry": {
+            "elapsed_seconds": 1.91754,
+            "process_peak_rss_bytes": 103292928,
+            "cgroup_memory_peak_bytes": 81223680,
+            "cgroup_memory_current_bytes": 74010624,
+            "cgroup_memory_limit_bytes": 184549376
+          }
+        },
+        {
+          "event": "started",
+          "command": "map",
+          "run_id": "lab5-20261207t225532z-parallel",
+          "scope": "analyst skill pairs only",
+          "hostname": "lab5-20261207t225532z-map-3",
+          "skill_aliases_sha256": "4cc0e8ec6b494afbbc69b8e41d5ac44133d9c52d2c350dd42ffb754b6ddade6e"
+        },
+        {
+          "event": "mapped",
+          "run_id": "lab5-20261207t225532z-parallel",
+          "part_index": 3,
+          "partial_key": "lab5/lab5-20261207t225532z-parallel/partials/part-00003.jsonl",
+          "vacancies_read": 57000,
+          "matched_vacancies": 11753,
+          "chunks": 57,
+          "input_key": "lab5/lab5-20261207t225532z-parallel/inputs/part-00003.csv",
+          "input_sha256": "aedcc2531a766cc32ebddd86d168d6f35ac4bc4518d1c6fe8eb5f8e4155a1152",
+          "input_bytes": 9409498,
+          "scope": "analyst skill pairs only",
+          "skill_aliases_sha256": "4cc0e8ec6b494afbbc69b8e41d5ac44133d9c52d2c350dd42ffb754b6ddade6e",
+          "distinct_pairs": 59306,
+          "pair_occurrences": 224359,
+          "pair_counts_sha256": "89715d42a68067fe020b9f819406d363b7193537357b4b8607bdc8f07be69e8a",
+          "top10_pairs": [
+            {
+              "skills": [
+                "bpmn",
+                "uml"
+              ],
+              "count": 989
+            },
+            {
+              "skills": [
+                "bpmn",
+                "sql"
+              ],
+              "count": 776
+            },
+            {
+              "skills": [
+                "sql",
+                "uml"
+              ],
+              "count": 723
+            },
+            {
+              "skills": [
+                "sql",
+                "системный анализ"
+              ],
+              "count": 637
+            },
+            {
+              "skills": [
+                "python",
+                "sql"
+              ],
+              "count": 621
+            },
+            {
+              "skills": [
+                "анализ данных",
+                "аналитическое мышление"
+              ],
+              "count": 602
+            },
+            {
+              "skills": [
+                "bpmn",
+                "системный анализ"
+              ],
+              "count": 572
+            },
+            {
+              "skills": [
+                "uml",
+                "системный анализ"
+              ],
+              "count": 525
+            },
+            {
+              "skills": [
+                "sql",
+                "аналитическое мышление"
+              ],
+              "count": 507
+            },
+            {
+              "skills": [
+                "rest",
+                "sql"
+              ],
+              "count": 487
+            }
+          ],
+          "telemetry": {
+            "elapsed_seconds": 1.998413,
+            "process_peak_rss_bytes": 103956480,
+            "cgroup_memory_peak_bytes": 82989056,
+            "cgroup_memory_current_bytes": 76316672,
+            "cgroup_memory_limit_bytes": 184549376
+          }
+        }
+      ],
+      "intervals": [
+        {
+          "pod": "lab5-20261207t225532z-map-0-vpjl4",
+          "node": "worker2",
+          "index": "0",
+          "started_at": "2026-12-07T22:56:21Z",
+          "finished_at": "2026-12-07T22:56:23Z",
+          "reason": "Completed",
+          "exit_code": 0
+        },
+        {
+          "pod": "lab5-20261207t225532z-map-1-gznfk",
+          "node": "worker1",
+          "index": "1",
+          "started_at": "2026-12-07T22:56:21Z",
+          "finished_at": "2026-12-07T22:56:24Z",
+          "reason": "Completed",
+          "exit_code": 0
+        },
+        {
+          "pod": "lab5-20261207t225532z-map-2-97lp4",
+          "node": "worker2",
+          "index": "2",
+          "started_at": "2026-12-07T22:56:27Z",
+          "finished_at": "2026-12-07T22:56:29Z",
+          "reason": "Completed",
+          "exit_code": 0
+        },
+        {
+          "pod": "lab5-20261207t225532z-map-3-78tzp",
+          "node": "worker1",
+          "index": "3",
+          "started_at": "2026-12-07T22:56:27Z",
+          "finished_at": "2026-12-07T22:56:29Z",
+          "reason": "Completed",
+          "exit_code": 0
+        }
+      ],
+      "terminations": [
+        {
+          "containerID": "containerd://f56a0d63dd78ca3281040fcb138b52c9038b462eccff7239d438592f2cd7d3a2",
+          "exitCode": 0,
+          "finishedAt": "2026-12-07T22:56:23Z",
+          "reason": "Completed",
+          "startedAt": "2026-12-07T22:56:21Z"
+        },
+        {
+          "containerID": "containerd://746a94ba118c022b78718435b561560f49d15c405ccd900f89f7f5e89d206d7f",
+          "exitCode": 0,
+          "finishedAt": "2026-12-07T22:56:24Z",
+          "reason": "Completed",
+          "startedAt": "2026-12-07T22:56:21Z"
+        },
+        {
+          "containerID": "containerd://304e257923fa8180a41399e4f1f8ac1bcbd46deeec8df182bc1460b3b9c2c0c5",
+          "exitCode": 0,
+          "finishedAt": "2026-12-07T22:56:29Z",
+          "reason": "Completed",
+          "startedAt": "2026-12-07T22:56:27Z"
+        },
+        {
+          "containerID": "containerd://286a82b740727a71320c7dc68acf970b8b883bffa7244d40d9b2848ce3a0db51",
+          "exitCode": 0,
+          "finishedAt": "2026-12-07T22:56:29Z",
+          "reason": "Completed",
+          "startedAt": "2026-12-07T22:56:27Z"
+        }
+      ],
+      "conditions": [
+        {
+          "lastProbeTime": "2026-12-07T22:56:31Z",
+          "lastTransitionTime": "2026-12-07T22:56:31Z",
+          "message": "Reached expected number of succeeded pods",
+          "reason": "CompletionsReached",
+          "status": "True",
+          "type": "SuccessCriteriaMet"
+        },
+        {
+          "lastProbeTime": "2026-12-07T22:56:31Z",
+          "lastTransitionTime": "2026-12-07T22:56:31Z",
+          "message": "Reached expected number of succeeded pods",
+          "reason": "CompletionsReached",
+          "status": "True",
+          "type": "Complete"
+        }
+      ]
+    },
+    "reduce": {
+      "name": "lab5-20261207t225532z-reduce",
+      "runner_events": [
+        {
+          "event": "started",
+          "command": "reduce",
+          "run_id": "lab5-20261207t225532z-parallel",
+          "scope": "analyst skill pairs only",
+          "hostname": "lab5-20261207t225532z-reduce-t58lp",
+          "skill_aliases_sha256": "4cc0e8ec6b494afbbc69b8e41d5ac44133d9c52d2c350dd42ffb754b6ddade6e"
+        },
+        {
+          "event": "result",
+          "run_id": "lab5-20261207t225532z-parallel",
+          "vacancies_read": 229388,
+          "matched_vacancies": 46261,
+          "chunks": 230,
+          "partitions": 4,
+          "input_key": "it_vacancies_2024.csv",
+          "input_sha256": "303db922b541e4440906f5a7e8be32fb55e8808f950ffddb8c272f1548212a65",
+          "input_bytes": 847619384,
+          "scope": "analyst skill pairs only",
+          "skill_aliases_sha256": "4cc0e8ec6b494afbbc69b8e41d5ac44133d9c52d2c350dd42ffb754b6ddade6e",
+          "distinct_pairs": 127857,
+          "pair_occurrences": 879665,
+          "pair_counts_sha256": "8ee5d6bc74f3a8a24fdd527cbef0d0ccdd84bd883eae20c1c526a38f2c6bd26d",
+          "top10_pairs": [
+            {
+              "skills": [
+                "bpmn",
+                "uml"
+              ],
+              "count": 3860
+            },
+            {
+              "skills": [
+                "bpmn",
+                "sql"
+              ],
+              "count": 2955
+            },
+            {
+              "skills": [
+                "sql",
+                "uml"
+              ],
+              "count": 2682
+            },
+            {
+              "skills": [
+                "python",
+                "sql"
+              ],
+              "count": 2516
+            },
+            {
+              "skills": [
+                "sql",
+                "системный анализ"
+              ],
+              "count": 2446
+            },
+            {
+              "skills": [
+                "анализ данных",
+                "аналитическое мышление"
+              ],
+              "count": 2257
+            },
+            {
+              "skills": [
+                "bpmn",
+                "системный анализ"
+              ],
+              "count": 2243
+            },
+            {
+              "skills": [
+                "uml",
+                "системный анализ"
+              ],
+              "count": 2070
+            },
+            {
+              "skills": [
+                "sql",
+                "аналитическое мышление"
+              ],
+              "count": 1975
+            },
+            {
+              "skills": [
+                "bpmn",
+                "бизнес-анализ"
+              ],
+              "count": 1903
+            }
+          ],
+          "output": {
+            "singles": "s3://hh-lake/lab5/results/lab5-20261207t225532z-parallel/singles.csv",
+            "pairs": "s3://hh-lake/lab5/results/lab5-20261207t225532z-parallel/pairs.csv",
+            "triples": "s3://hh-lake/lab5/results/lab5-20261207t225532z-parallel/triples.csv"
+          },
+          "telemetry": {
+            "elapsed_seconds": 0.990258,
+            "process_peak_rss_bytes": 162148352,
+            "cgroup_memory_peak_bytes": 122871808,
+            "cgroup_memory_current_bytes": 113901568,
+            "cgroup_memory_limit_bytes": 536870912
+          }
+        }
+      ],
+      "intervals": [
+        {
+          "pod": "lab5-20261207t225532z-reduce-t58lp",
+          "node": "worker2",
+          "index": null,
+          "started_at": "2026-12-07T22:56:34Z",
+          "finished_at": "2026-12-07T22:56:36Z",
+          "reason": "Completed",
+          "exit_code": 0
+        }
+      ],
+      "terminations": [
+        {
+          "containerID": "containerd://de6aad7ce3997221cdf354f8e87e641e93b53c03f2663fb84ab83cacca3e6b1e",
+          "exitCode": 0,
+          "finishedAt": "2026-12-07T22:56:36Z",
+          "reason": "Completed",
+          "startedAt": "2026-12-07T22:56:34Z"
+        }
+      ],
+      "conditions": [
+        {
+          "lastProbeTime": "2026-12-07T22:56:38Z",
+          "lastTransitionTime": "2026-12-07T22:56:38Z",
+          "message": "Reached expected number of succeeded pods",
+          "reason": "CompletionsReached",
+          "status": "True",
+          "type": "SuccessCriteriaMet"
+        },
+        {
+          "lastProbeTime": "2026-12-07T22:56:38Z",
+          "lastTransitionTime": "2026-12-07T22:56:38Z",
+          "message": "Reached expected number of succeeded pods",
+          "reason": "CompletionsReached",
+          "status": "True",
+          "type": "Complete"
+        }
+      ]
+    }
+  }
+}

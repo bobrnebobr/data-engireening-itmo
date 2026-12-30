@@ -1,0 +1,66 @@
+{
+  "started_at": "2026-11-04T23:31:30.939795+00:00",
+  "version": "3.9.6",
+  "session_timeout_seconds": 10,
+  "initial_roles": {
+    "zk1": "Client port found: 2181. Client address: localhost. Client SSL: false.\nMode: follower\nZooKeeper JMX enabled by default\nUsing config: /conf/zoo.cfg\n",
+    "zk2": "Client port found: 2181. Client address: localhost. Client SSL: false.\nMode: follower\nZooKeeper JMX enabled by default\nUsing config: /conf/zoo.cfg\n",
+    "zk3": "Client port found: 2181. Client address: localhost. Client SSL: false.\nMode: leader\nZooKeeper JMX enabled by default\nUsing config: /conf/zoo.cfg\n"
+  },
+  "configuration_and_java": {
+    "zk1": "1\ntickTime=1000\ninitLimit=10\nsyncLimit=5\ndataDir=/data\ndataLogDir=/datalog\nclientPort=2181\nminSessionTimeout=2000\nmaxSessionTimeout=20000\nstandaloneEnabled=false\nreconfigEnabled=false\nquorumListenOnAllIPs=true\n4lw.commands.whitelist=ruok,srvr,mntr,stat\nserver.1=zk1:2888:3888;2181\nserver.2=zk2:2888:3888;2181\nserver.3=zk3:2888:3888;2181\nopenjdk version \"17.0.21\" 2026-10-20\nOpenJDK Runtime Environment Temurin-17.0.21+9 (build 17.0.21+9)\nOpenJDK 64-Bit Server VM Temurin-17.0.21+9 (build 17.0.21+9, mixed mode, sharing)\n",
+    "zk2": "2\ntickTime=1000\ninitLimit=10\nsyncLimit=5\ndataDir=/data\ndataLogDir=/datalog\nclientPort=2181\nminSessionTimeout=2000\nmaxSessionTimeout=20000\nstandaloneEnabled=false\nreconfigEnabled=false\nquorumListenOnAllIPs=true\n4lw.commands.whitelist=ruok,srvr,mntr,stat\nserver.1=zk1:2888:3888;2181\nserver.2=zk2:2888:3888;2181\nserver.3=zk3:2888:3888;2181\nopenjdk version \"17.0.21\" 2026-10-20\nOpenJDK Runtime Environment Temurin-17.0.21+9 (build 17.0.21+9)\nOpenJDK 64-Bit Server VM Temurin-17.0.21+9 (build 17.0.21+9, mixed mode, sharing)\n",
+    "zk3": "3\ntickTime=1000\ninitLimit=10\nsyncLimit=5\ndataDir=/data\ndataLogDir=/datalog\nclientPort=2181\nminSessionTimeout=2000\nmaxSessionTimeout=20000\nstandaloneEnabled=false\nreconfigEnabled=false\nquorumListenOnAllIPs=true\n4lw.commands.whitelist=ruok,srvr,mntr,stat\nserver.1=zk1:2888:3888;2181\nserver.2=zk2:2888:3888;2181\nserver.3=zk3:2888:3888;2181\nopenjdk version \"17.0.21\" 2026-10-20\nOpenJDK Runtime Environment Temurin-17.0.21+9 (build 17.0.21+9)\nOpenJDK 64-Bit Server VM Temurin-17.0.21+9 (build 17.0.21+9, mixed mode, sharing)\n"
+  },
+  "one_server_down": {
+    "stopped": "zk1",
+    "write_and_read_succeeded": true,
+    "value": "one-server-down",
+    "version": 1,
+    "server_statuses": {
+      "zk1": "service \"zk1\" is not running\n",
+      "zk2": "Client port found: 2181. Client address: localhost. Client SSL: false.\nMode: follower\nZooKeeper JMX enabled by default\nUsing config: /conf/zoo.cfg\n",
+      "zk3": "Client port found: 2181. Client address: localhost. Client SSL: false.\nMode: leader\nZooKeeper JMX enabled by default\nUsing config: /conf/zoo.cfg\n"
+    }
+  },
+  "two_servers_down": {
+    "stopped": [
+      "zk1",
+      "zk3"
+    ],
+    "remaining": "zk2",
+    "write_timed_out": true,
+    "client_state": "SUSPENDED",
+    "remaining_server_srvr": "This ZooKeeper instance is not currently serving requests\n",
+    "server_statuses": {
+      "zk1": "service \"zk1\" is not running\n",
+      "zk2": "Client port found: 2181. Client address: localhost. Client SSL: false.\nError contacting service. It is probably not running.\nZooKeeper JMX enabled by default\nUsing config: /conf/zoo.cfg\n",
+      "zk3": "service \"zk3\" is not running\n"
+    }
+  },
+  "restored_roles": {
+    "zk1": "Client port found: 2181. Client address: localhost. Client SSL: false.\nMode: follower\nZooKeeper JMX enabled by default\nUsing config: /conf/zoo.cfg\n",
+    "zk2": "Client port found: 2181. Client address: localhost. Client SSL: false.\nMode: follower\nZooKeeper JMX enabled by default\nUsing config: /conf/zoo.cfg\n",
+    "zk3": "Client port found: 2181. Client address: localhost. Client SSL: false.\nMode: leader\nZooKeeper JMX enabled by default\nUsing config: /conf/zoo.cfg\n"
+  },
+  "restored_read_write": true,
+  "ephemeral": {
+    "before_close": {
+      "path": "/lab4-infrastructure-1793835092434195000-ephemeral",
+      "exists": true,
+      "value": "temporary",
+      "ephemeralOwner": 72057620297547776
+    },
+    "after_close": {
+      "exists": false
+    },
+    "creator": "zkCli.sh create -e; quit",
+    "observer": "independent Kazoo session"
+  },
+  "final_roles": {
+    "zk1": "Client port found: 2181. Client address: localhost. Client SSL: false.\nMode: follower\nZooKeeper JMX enabled by default\nUsing config: /conf/zoo.cfg\n",
+    "zk2": "Client port found: 2181. Client address: localhost. Client SSL: false.\nMode: follower\nZooKeeper JMX enabled by default\nUsing config: /conf/zoo.cfg\n",
+    "zk3": "Client port found: 2181. Client address: localhost. Client SSL: false.\nMode: leader\nZooKeeper JMX enabled by default\nUsing config: /conf/zoo.cfg\n"
+  },
+  "passed": true
+}

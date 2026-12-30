@@ -1,0 +1,61 @@
+Name:                 priority-low
+Namespace:            lab5-scheduling
+Priority:             1000
+Priority Class Name:  lab5-scheduling-low
+Service Account:      default
+Node:                 worker2/192.168.56.22
+Start Time:           Tue, 08 Dec 2026 01:48:42 +0300
+Labels:               lab5-experiment=scheduling
+Annotations:          <none>
+Status:               Failed
+IP:                   10.42.1.8
+IPs:
+  IP:  10.42.1.8
+Containers:
+  reserve:
+    Container ID:    containerd://201ef63a29f857a6945500144ee8bd9176a48498c221e4c3179977713329ab56
+    Image:           busybox:1.37
+    Image ID:        docker.io/library/busybox@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+    Port:            <none>
+    Host Port:       <none>
+    SeccompProfile:  RuntimeDefault
+    Command:
+      sh
+      -c
+      echo started; exec sleep 600
+    State:          Terminated
+      Reason:       Error
+      Exit Code:    137
+      Started:      Tue, 08 Dec 2026 01:48:42 +0300
+      Finished:     Tue, 08 Dec 2026 01:48:45 +0300
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      memory:  32Mi
+    Requests:
+      cpu:        1500m
+      memory:     16Mi
+    Environment:  <none>
+    Mounts:       <none>
+Conditions:
+  Type                        Status
+  DisruptionTarget            True 
+  PodReadyToStartContainers   False 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:                      <none>
+QoS Class:                    Burstable
+Node-Selectors:               kubernetes.io/hostname=worker2
+Tolerations:                  node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                              node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  4s    default-scheduler  Successfully assigned lab5-scheduling/priority-low to worker2
+  Normal  Preempted  3s    default-scheduler  Preempted by pod 45248afc-5326-497f-87d0-f2fd4413017e on node worker2
+  Normal  Pulled     4s    kubelet            spec.containers{reserve}: Container image "busybox:1.37" already present on machine and can be accessed by the pod
+  Normal  Created    4s    kubelet            spec.containers{reserve}: Container created
+  Normal  Started    4s    kubelet            spec.containers{reserve}: Container started
+  Normal  Killing    3s    kubelet            spec.containers{reserve}: Stopping container reserve

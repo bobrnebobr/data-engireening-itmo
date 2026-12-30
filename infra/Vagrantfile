@@ -1,0 +1,27 @@
+require 'rbconfig'
+
+Vagrant.configure('2') do |config|
+  config.vm.box = 'bento/ubuntu-24.04'
+  config.vm.box_version = '202510.26.0'
+  config.vm.box_architecture = RbConfig::CONFIG['host_cpu'].match?(/arm64|aarch64/) ? 'arm64' : 'amd64'
+  config.vm.synced_folder '.', '/vagrant', disabled: true
+  config.ssh.insert_key = true
+
+  nodes = {
+    'server' => { ip: '192.168.56.20', memory: 2048, ssh: 2240 },
+    'worker1' => { ip: '192.168.56.21', memory: 3072, ssh: 2241 },
+    'worker2' => { ip: '192.168.56.22', memory: 3072, ssh: 2242 }
+  }
+  nodes.each do |name, node|
+    config.vm.define name do |vm|
+      vm.vm.hostname = "lab5-k3s-#{name}"
+      vm.vm.network 'private_network', ip: node[:ip]
+      vm.vm.network 'forwarded_port', guest: 22, host: node[:ssh], host_ip: '127.0.0.1', id: 'ssh'
+      vm.vm.provider 'virtualbox' do |vb|
+        vb.name = "lab5-k3s-#{name}"
+        vb.memory = node[:memory]
+        vb.cpus = 2
+      end
+    end
+  end
+end

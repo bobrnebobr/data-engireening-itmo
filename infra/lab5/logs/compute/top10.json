@@ -1,0 +1,52 @@
+[
+  {
+    "skill_1": "bpmn",
+    "skill_2": "uml",
+    "count": 3860
+  },
+  {
+    "skill_1": "bpmn",
+    "skill_2": "sql",
+    "count": 2955
+  },
+  {
+    "skill_1": "sql",
+    "skill_2": "uml",
+    "count": 2682
+  },
+  {
+    "skill_1": "python",
+    "skill_2": "sql",
+    "count": 2516
+  },
+  {
+    "skill_1": "sql",
+    "skill_2": "системный анализ",
+    "count": 2446
+  },
+  {
+    "skill_1": "анализ данных",
+    "skill_2": "аналитическое мышление",
+    "count": 2257
+  },
+  {
+    "skill_1": "bpmn",
+    "skill_2": "системный анализ",
+    "count": 2243
+  },
+  {
+    "skill_1": "uml",
+    "skill_2": "системный анализ",
+    "count": 2070
+  },
+  {
+    "skill_1": "sql",
+    "skill_2": "аналитическое мышление",
+    "count": 1975
+  },
+  {
+    "skill_1": "bpmn",
+    "skill_2": "бизнес-анализ",
+    "count": 1903
+  }
+]

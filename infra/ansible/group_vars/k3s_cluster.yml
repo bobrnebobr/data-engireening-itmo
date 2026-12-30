@@ -1,0 +1,18 @@
+---
+# Pinned to the official stable channel observed on 2026-12-08.
+k3s_version: "v1.37.3+k3s1"
+k3s_state_dir: "{{ playbook_dir }}/../.state"
+k3s_download_url: "https://github.com/k3s-io/k3s/releases/download/{{ k3s_version | urlencode }}"
+# Optional existing, already downloaded controller cache:
+#   <cache>/<version>/k3s-arm64 and sha256sum-arm64.txt (or amd64 equivalents).
+k3s_binary_cache: "{{ k3s_state_dir }}/cache"
+k3s_api_port: 6443
+k3s_cluster_cidr: "10.42.0.0/16"
+k3s_service_cidr: "10.43.0.0/16"
+k3s_disable_components:
+  - traefik
+  - servicelb
+  - gateway-api-crd
+k3s_server_taint: "node-role.kubernetes.io/control-plane:NoSchedule"
+k3s_wait_retries: 90
+k3s_wait_delay: 4

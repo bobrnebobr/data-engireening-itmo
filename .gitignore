@@ -16,3 +16,26 @@ submission.json
 config/variant.json
 *.pdf
 *.log
+
+# ZooKeeper: keep every coordinator and receiver journal, including failed runs.
+!lab4/logs/**/coordinator-?.log
+!lab4/logs/**/receiver.log
+!lab4/logs/**/zkcli-ephemeral.log
+/lab4/logs/**/resolved-compose.yaml
+/lab4/logs/**/source-sha256.json
+/lab4/logs/**/results-view.html
+/lab4/logs/latest-run.txt
+
+# Local Kubernetes machines, credentials and data backups
+infra/.state/
+infra/.vagrant/
+infra/kubeconfig*
+
+# Lab 5: only the selected run in logs/ is public.
+!infra/lab5/logs/**/*.log
+
+# One-time migration from the retired VM
+/infra/s3_transfer.py
+/infra/transfer.py
+/infra/storage-transfer.md
+/infra/tests/test_s3_transfer.py

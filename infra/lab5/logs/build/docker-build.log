@@ -1,0 +1,121 @@
+$ ssh -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=infra/.state/known_hosts -o ServerAliveInterval=30 -o ConnectTimeout=15 -i infra/.vagrant/machines/server/virtualbox/private_key -p 2240 vagrant@127.0.0.1 'mkdir -p /tmp/lab5-build-20261207T225120Z && tar -xf - -C /tmp/lab5-build-20261207T225120Z && sudo docker build -t lab5-analytics:20261208-v1 -f /tmp/lab5-build-20261207T225120Z/infra/lab5/Dockerfile /tmp/lab5-build-20261207T225120Z'
+stdin file: infra/.state/lab5-context-20261207T225120Z.tar
+started_at: 2026-12-07T22:51:20.820523+00:00
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  151.6kB
+Step 1/13 : FROM python:3.14-slim
+3.14-slim: Pulling from library/python
+12db2f21086e: Pulling fs layer
+48fb00926fe4: Pulling fs layer
+17578a6f8b68: Pulling fs layer
+1fd18b97e74b: Pulling fs layer
+12db2f21086e: Download complete
+49f06691c3ce: Download complete
+17578a6f8b68: Download complete
+f21d35c0bdfe: Download complete
+48fb00926fe4: Download complete
+48fb00926fe4: Pull complete
+17578a6f8b68: Pull complete
+1fd18b97e74b: Download complete
+12db2f21086e: Pull complete
+1fd18b97e74b: Pull complete
+Digest: sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+Status: Downloaded newer image for python:3.14-slim
+ ---> f57c4c23b985
+Step 2/13 : COPY --from=ghcr.io/astral-sh/uv:0.10.11 /uv /usr/local/bin/uv
+0.10.11: Pulling from astral-sh/uv
+33545f2fa609: Pulling fs layer
+51eb62fd3738: Pulling fs layer
+49b736c217e2: Download complete
+33545f2fa609: Download complete
+4e24a2c14ac6: Download complete
+51eb62fd3738: Download complete
+51eb62fd3738: Pull complete
+33545f2fa609: Pull complete
+Digest: sha256:3472e43b4e738cf911c99d41bb34331280efad54c73b1def654a6227bb59b2b4
+Status: Downloaded newer image for ghcr.io/astral-sh/uv:0.10.11
+ ---> 667b1ffb4fc8
+Step 3/13 : WORKDIR /app
+ ---> Running in d324d9e307fe
+ ---> Removed intermediate container d324d9e307fe
+ ---> c048ca782f1e
+Step 4/13 : ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 UV_LINK_MODE=copy POLARS_MAX_THREADS=1 PATH="/app/.venv/bin:$PATH"
+ ---> Running in af31f696b342
+ ---> Removed intermediate container af31f696b342
+ ---> a8a73b5dcfd2
+Step 5/13 : COPY pyproject.toml uv.lock ./
+ ---> 8b09142a4a65
+Step 6/13 : RUN uv sync --locked --no-dev --no-install-project
+ ---> Running in 75628bf2c854
+[91mUsing CPython 3.14.10 interpreter at: /usr/local/bin/python3
+[0m[91mCreating virtual environment at: .venv
+[0m[91mResolved 30 packages in 0.62ms
+[0m[91mDownloading polars-runtime-32 (47.7MiB)
+[0m[91mDownloading duckdb (20.7MiB)
+Downloading numpy (15.0MiB)
+Downloading pydantic-core (2.0MiB)
+[0m[91m Downloaded pydantic-core
+[0m[91m Downloaded numpy
+[0m[91m Downloaded duckdb
+[0m[91m Downloaded polars-runtime-32
+[0m[91mPrepared 29 packages in 2.56s
+[0m[91mInstalled 29 packages in 1.47s
+ + amqp==5.4.1
+ + annotated-types==0.8.0
+ + billiard==4.3.1
+ + celery==5.6.3
+ + click==8.5.0
+ + click-didyoumean==0.3.1
+ + click-plugins==1.1.1.2
+ + click-repl==0.4.1
+ + duckdb==2.0.0
+ + kazoo==2.11.0
+ + kombu==5.6.2
+ + numpy==2.5.4
+ + packaging==26.3
+ + polars==2.1.0
+ + polars-runtime-32==2.1.0
+ + prompt-toolkit==3.0.53
+ + pydantic==2.14.2
+ + pydantic-core==2.50.2
+ + pydantic-settings==2.16.2
+ + python-dateutil==2.9.0.post0
+ + python-dotenv==1.2.4
+ + redis==6.4.0
+ + six==1.17.0
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.4
+ + tzdata==2026.6
+ + tzlocal==5.4.5
+ + vine==5.1.0
+ + wcwidth==0.9.4
+[0m ---> Removed intermediate container 75628bf2c854
+ ---> 46164a64f435
+Step 7/13 : COPY app/ ./app/
+ ---> e7efa1c26c1e
+Step 8/13 : COPY config/skill_aliases.csv ./config/skill_aliases.csv
+ ---> 2514d02d5f4f
+Step 9/13 : COPY infra/s3_transfer.py ./infra/s3_transfer.py
+ ---> e129c2f8160b
+Step 10/13 : COPY infra/lab5/__init__.py infra/lab5/runner.py ./infra/lab5/
+ ---> 5fd4fe2ec8f9
+Step 11/13 : RUN useradd --create-home --uid 10001 appuser
+ ---> Running in 8bf2d80ce60a
+ ---> Removed intermediate container 8bf2d80ce60a
+ ---> d3c3c5729a1d
+Step 12/13 : USER 10001:10001
+ ---> Running in 13f22af4eebd
+ ---> Removed intermediate container 13f22af4eebd
+ ---> 354339dfaf2c
+Step 13/13 : ENTRYPOINT ["python", "-m", "infra.lab5.runner"]
+ ---> Running in f8e18917eeeb
+ ---> Removed intermediate container f8e18917eeeb
+ ---> bbbb94d7891f
+Successfully built bbbb94d7891f
+Successfully tagged lab5-analytics:20261208-v1
+
+finished_at: 2026-12-07T22:52:23.469711+00:00
+exit_code: 0

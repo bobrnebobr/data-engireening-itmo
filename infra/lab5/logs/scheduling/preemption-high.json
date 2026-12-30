@@ -1,0 +1,194 @@
+{
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "metadata": {
+        "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"annotations\":{},\"labels\":{\"lab5-experiment\":\"scheduling\"},\"name\":\"priority-high\",\"namespace\":\"lab5-scheduling\"},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"command\":[\"sh\",\"-c\",\"echo started; exec sleep 600\"],\"image\":\"busybox:1.37\",\"imagePullPolicy\":\"IfNotPresent\",\"name\":\"reserve\",\"resources\":{\"limits\":{\"memory\":\"32Mi\"},\"requests\":{\"cpu\":\"1500m\",\"memory\":\"16Mi\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"drop\":[\"ALL\"]},\"readOnlyRootFilesystem\":true,\"runAsNonRoot\":true,\"runAsUser\":10001,\"seccompProfile\":{\"type\":\"RuntimeDefault\"}}}],\"nodeSelector\":{\"kubernetes.io/hostname\":\"worker2\"},\"priorityClassName\":\"lab5-scheduling-high\",\"restartPolicy\":\"Never\",\"terminationGracePeriodSeconds\":2}}\n"
+        },
+        "creationTimestamp": "2026-12-07T22:48:42Z",
+        "generation": 1,
+        "labels": {
+            "lab5-experiment": "scheduling"
+        },
+        "name": "priority-high",
+        "namespace": "lab5-scheduling",
+        "resourceVersion": "2358",
+        "uid": "45248afc-5326-497f-87d0-f2fd4413017e"
+    },
+    "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+            {
+                "command": [
+                    "sh",
+                    "-c",
+                    "echo started; exec sleep 600"
+                ],
+                "image": "busybox:1.37",
+                "imagePullPolicy": "IfNotPresent",
+                "name": "reserve",
+                "resources": {
+                    "limits": {
+                        "memory": "32Mi"
+                    },
+                    "requests": {
+                        "cpu": "1500m",
+                        "memory": "16Mi"
+                    }
+                },
+                "securityContext": {
+                    "allowPrivilegeEscalation": false,
+                    "capabilities": {
+                        "drop": [
+                            "ALL"
+                        ]
+                    },
+                    "readOnlyRootFilesystem": true,
+                    "runAsNonRoot": true,
+                    "runAsUser": 10001,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+            }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeName": "worker2",
+        "nodeSelector": {
+            "kubernetes.io/hostname": "worker2"
+        },
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 2000,
+        "priorityClassName": "lab5-scheduling-high",
+        "restartPolicy": "Never",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 2,
+        "tolerations": [
+            {
+                "effect": "NoExecute",
+                "key": "node.kubernetes.io/not-ready",
+                "operator": "Exists",
+                "tolerationSeconds": 300
+            },
+            {
+                "effect": "NoExecute",
+                "key": "node.kubernetes.io/unreachable",
+                "operator": "Exists",
+                "tolerationSeconds": 300
+            }
+        ]
+    },
+    "status": {
+        "allocatedResources": {
+            "cpu": "1500m",
+            "memory": "16Mi"
+        },
+        "conditions": [
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-07T22:48:45Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "PodReadyToStartContainers"
+            },
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-07T22:48:45Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "Initialized"
+            },
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-07T22:48:45Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "Ready"
+            },
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-07T22:48:45Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "ContainersReady"
+            },
+            {
+                "lastProbeTime": null,
+                "lastTransitionTime": "2026-12-07T22:48:45Z",
+                "observedGeneration": 1,
+                "status": "True",
+                "type": "PodScheduled"
+            }
+        ],
+        "containerStatuses": [
+            {
+                "allocatedResources": {
+                    "cpu": "1500m",
+                    "memory": "16Mi"
+                },
+                "containerID": "containerd://43b055fc774d197a8e18fb82257b4d7830bc704a00471345ffba18ae151c8e8b",
+                "image": "docker.io/library/busybox:1.37",
+                "imageID": "docker.io/library/busybox@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec",
+                "lastState": {},
+                "name": "reserve",
+                "ready": true,
+                "resources": {
+                    "limits": {
+                        "memory": "32Mi"
+                    },
+                    "requests": {
+                        "cpu": "1500m",
+                        "memory": "16Mi"
+                    }
+                },
+                "restartCount": 0,
+                "started": true,
+                "state": {
+                    "running": {
+                        "startedAt": "2026-12-07T22:48:45Z"
+                    }
+                },
+                "user": {
+                    "linux": {
+                        "gid": 0,
+                        "supplementalGroups": [
+                            0
+                        ],
+                        "uid": 10001
+                    }
+                }
+            }
+        ],
+        "hostIP": "192.168.56.22",
+        "hostIPs": [
+            {
+                "ip": "192.168.56.22"
+            }
+        ],
+        "observedGeneration": 1,
+        "phase": "Running",
+        "podIP": "10.42.1.9",
+        "podIPs": [
+            {
+                "ip": "10.42.1.9"
+            }
+        ],
+        "qosClass": "Burstable",
+        "resources": {
+            "limits": {
+                "memory": "32Mi"
+            },
+            "requests": {
+                "cpu": "1500m",
+                "memory": "16Mi"
+            }
+        },
+        "startTime": "2026-12-07T22:48:45Z"
+    }
+}

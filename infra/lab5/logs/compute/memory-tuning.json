@@ -1,0 +1,8 @@
+{
+  "profile_limit_mib": 512,
+  "profile_peak_bytes": 134221824,
+  "headroom_factor": 1.35,
+  "rounding_mib": 16,
+  "formula": "ceil((cgroup_memory_peak_bytes / 1048576) * 1.35 / 16) * 16",
+  "selected_limit_mib": 176
+}

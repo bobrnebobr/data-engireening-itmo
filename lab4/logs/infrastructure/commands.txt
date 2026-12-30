@@ -1,0 +1,395 @@
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk1 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: follower
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk2 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: follower
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk3 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: leader
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk1 sh -c cat /data/myid; java -version; cat /conf/zoo.cfg
+1
+tickTime=1000
+initLimit=10
+syncLimit=5
+dataDir=/data
+dataLogDir=/datalog
+clientPort=2181
+minSessionTimeout=2000
+maxSessionTimeout=20000
+standaloneEnabled=false
+reconfigEnabled=false
+quorumListenOnAllIPs=true
+4lw.commands.whitelist=ruok,srvr,mntr,stat
+server.1=zk1:2888:3888;2181
+server.2=zk2:2888:3888;2181
+server.3=zk3:2888:3888;2181
+openjdk version "17.0.21" 2026-10-20
+OpenJDK Runtime Environment Temurin-17.0.21+9 (build 17.0.21+9)
+OpenJDK 64-Bit Server VM Temurin-17.0.21+9 (build 17.0.21+9, mixed mode, sharing)
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk2 sh -c cat /data/myid; java -version; cat /conf/zoo.cfg
+2
+tickTime=1000
+initLimit=10
+syncLimit=5
+dataDir=/data
+dataLogDir=/datalog
+clientPort=2181
+minSessionTimeout=2000
+maxSessionTimeout=20000
+standaloneEnabled=false
+reconfigEnabled=false
+quorumListenOnAllIPs=true
+4lw.commands.whitelist=ruok,srvr,mntr,stat
+server.1=zk1:2888:3888;2181
+server.2=zk2:2888:3888;2181
+server.3=zk3:2888:3888;2181
+openjdk version "17.0.21" 2026-10-20
+OpenJDK Runtime Environment Temurin-17.0.21+9 (build 17.0.21+9)
+OpenJDK 64-Bit Server VM Temurin-17.0.21+9 (build 17.0.21+9, mixed mode, sharing)
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk3 sh -c cat /data/myid; java -version; cat /conf/zoo.cfg
+3
+tickTime=1000
+initLimit=10
+syncLimit=5
+dataDir=/data
+dataLogDir=/datalog
+clientPort=2181
+minSessionTimeout=2000
+maxSessionTimeout=20000
+standaloneEnabled=false
+reconfigEnabled=false
+quorumListenOnAllIPs=true
+4lw.commands.whitelist=ruok,srvr,mntr,stat
+server.1=zk1:2888:3888;2181
+server.2=zk2:2888:3888;2181
+server.3=zk3:2888:3888;2181
+openjdk version "17.0.21" 2026-10-20
+OpenJDK Runtime Environment Temurin-17.0.21+9 (build 17.0.21+9)
+OpenJDK 64-Bit Server VM Temurin-17.0.21+9 (build 17.0.21+9, mixed mode, sharing)
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml stop --timeout 5 zk1
+ Container lab4-zookeeper-zk1-1 Stopping 
+ Container lab4-zookeeper-zk1-1 Stopped 
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk1 zkServer.sh status
+service "zk1" is not running
+
+exit_code=1
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk2 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: follower
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk3 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: leader
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml stop --timeout 5 zk3
+ Container lab4-zookeeper-zk3-1 Stopping 
+ Container lab4-zookeeper-zk3-1 Stopped 
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk1 zkServer.sh status
+service "zk1" is not running
+
+exit_code=1
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk2 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Error contacting service. It is probably not running.
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=1
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk3 zkServer.sh status
+service "zk3" is not running
+
+exit_code=1
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml start zk1 zk3
+ Container lab4-zookeeper-zk3-1 Starting 
+ Container lab4-zookeeper-zk1-1 Starting 
+ Container lab4-zookeeper-zk3-1 Started 
+ Container lab4-zookeeper-zk1-1 Started 
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk1 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Error contacting service. It is probably not running.
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=1
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk2 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Error contacting service. It is probably not running.
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=1
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk3 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: leader
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk1 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: follower
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk2 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Error contacting service. It is probably not running.
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=1
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk3 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: leader
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk1 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: follower
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk2 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Error contacting service. It is probably not running.
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=1
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk3 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: leader
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk1 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: follower
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk2 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Error contacting service. It is probably not running.
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=1
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk3 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: leader
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk1 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: follower
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk2 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Error contacting service. It is probably not running.
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=1
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk3 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: leader
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk1 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: follower
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk2 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Error contacting service. It is probably not running.
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=1
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk3 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: leader
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk1 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: follower
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk2 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Error contacting service. It is probably not running.
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=1
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk3 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: leader
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk1 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: follower
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk2 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Error contacting service. It is probably not running.
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=1
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk3 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: leader
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk1 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: follower
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk2 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: follower
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk3 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: leader
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk1 zkCli.sh -server 127.0.0.1:2181
+stdin: create -e /lab4-infrastructure-1793835092434195000-ephemeral temporary
+[session kept open, then quit]
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk1 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: follower
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk2 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: follower
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+
+$ docker --context desktop-linux compose -f lab4/compose.yaml exec -T zk3 zkServer.sh status
+Client port found: 2181. Client address: localhost. Client SSL: false.
+Mode: leader
+ZooKeeper JMX enabled by default
+Using config: /conf/zoo.cfg
+
+exit_code=0
+

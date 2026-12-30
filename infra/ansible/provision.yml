@@ -1,0 +1,207 @@
+---
+- name: Prepare local cluster state
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  become: false
+  vars:
+    state_dir: "{{ playbook_dir }}/../.state"
+  tasks:
+    - name: Require exactly one server and distinct node addresses
+      ansible.builtin.assert:
+        that:
+          - groups['k3s_server'] | length == 1
+          - groups['k3s_cluster'] | length == (groups['k3s_cluster'] | map('extract', hostvars, 'node_ip') | unique | length)
+          - "'127.0.0.1' not in (groups['k3s_cluster'] | map('extract', hostvars, 'node_ip') | list)"
+    - name: Create private controller state directory
+      ansible.builtin.file:
+        path: "{{ state_dir }}"
+        state: directory
+        mode: "0700"
+    - name: Generate or reuse private cluster token
+      ansible.builtin.set_fact:
+        cluster_token: "{{ lookup('ansible.builtin.password', state_dir ~ '/cluster.token length=64 chars=ascii_letters,digits') }}"
+      no_log: true
+
+- name: Prepare minimal Linux nodes
+  hosts: k3s_cluster
+  become: true
+  gather_facts: true
+  tasks:
+    - name: Validate supported target
+      ansible.builtin.assert:
+        that:
+          - ansible_os_family == 'Debian'
+          - ansible_architecture in ['aarch64', 'arm64', 'x86_64']
+          - ansible_memtotal_mb >= 1500
+          - k3s_version is match('^v[0-9]+\.[0-9]+\.[0-9]+\+k3s[0-9]+$')
+    - name: Refuse to replace an existing kubeadm cluster
+      ansible.builtin.stat:
+        path: /etc/kubernetes/admin.conf
+      register: kubeadm_config
+    - name: Require a fresh node for this separate k3s cluster
+      ansible.builtin.assert:
+        that: not kubeadm_config.stat.exists
+        fail_msg: "This node already has kubeadm configuration; do not overwrite it."
+    - name: Install only basic networking packages
+      ansible.builtin.apt:
+        name: [ca-certificates, curl, iptables, iproute2, conntrack]
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+    - name: Read node IPv4 interfaces
+      ansible.builtin.command: ip -o -4 addr show
+      register: node_addresses
+      changed_when: false
+    - name: Require the advertised node address to exist
+      ansible.builtin.assert:
+        that: node_addresses.stdout_lines | select('search', ' ' ~ node_ip ~ '/') | list | length == 1
+        fail_msg: "node_ip must be configured on this VM, not the NAT forwarding address."
+    - name: Select the inter-node interface
+      ansible.builtin.set_fact:
+        k3s_node_interface: "{{ (node_addresses.stdout_lines | select('search', ' ' ~ node_ip ~ '/') | first).split()[1] }}"
+    - name: Load required modules
+      ansible.builtin.command: "modprobe {{ item }}"
+      loop: [overlay, br_netfilter]
+      changed_when: false
+    - name: Persist kernel modules
+      ansible.builtin.copy:
+        dest: /etc/modules-load.d/k3s.conf
+        content: "overlay\nbr_netfilter\n"
+        owner: root
+        group: root
+        mode: "0644"
+    - name: Persist forwarding sysctls
+      ansible.builtin.copy:
+        dest: /etc/sysctl.d/90-k3s.conf
+        content: |
+          net.ipv4.ip_forward = 1
+          net.bridge.bridge-nf-call-iptables = 1
+          net.bridge.bridge-nf-call-ip6tables = 1
+        owner: root
+        group: root
+        mode: "0644"
+      register: sysctl_configuration
+    - name: Apply forwarding sysctls
+      ansible.builtin.command: sysctl -p /etc/sysctl.d/90-k3s.conf
+      when: sysctl_configuration.changed
+      changed_when: true
+    - name: Disable currently active swap
+      ansible.builtin.command: swapoff -a
+      when: ansible_swaptotal_mb > 0
+      changed_when: true
+    - name: Keep swap disabled after reboot
+      ansible.builtin.replace:
+        path: /etc/fstab
+        regexp: '^(?!#)(.*\s+swap\s+.*)$'
+        replace: '# k3s: \1'
+    - name: Install release binary
+      ansible.builtin.import_tasks: tasks/binary.yml
+    - name: Create private k3s configuration directory
+      ansible.builtin.file:
+        path: /etc/rancher/k3s
+        state: directory
+        owner: root
+        group: root
+        mode: "0700"
+    - name: Install private shared token file
+      ansible.builtin.copy:
+        dest: /etc/rancher/k3s/token
+        content: "{{ hostvars['localhost'].cluster_token }}\n"
+        owner: root
+        group: root
+        mode: "0600"
+      no_log: true
+      register: k3s_token_install
+    - name: Render node configuration
+      ansible.builtin.template:
+        src: templates/config.yaml.j2
+        dest: /etc/rancher/k3s/config.yaml
+        owner: root
+        group: root
+        mode: "0600"
+      register: k3s_configuration
+    - name: Set service role
+      ansible.builtin.set_fact:
+        k3s_service_role: "{{ 'server' if inventory_hostname in groups['k3s_server'] else 'agent' }}"
+        k3s_service_name: "{{ 'k3s' if inventory_hostname in groups['k3s_server'] else 'k3s-agent' }}"
+    - name: Render native systemd service
+      ansible.builtin.template:
+        src: templates/k3s.service.j2
+        dest: "/etc/systemd/system/{{ k3s_service_name }}.service"
+        owner: root
+        group: root
+        mode: "0644"
+      register: k3s_service_install
+
+- name: Start single server
+  hosts: k3s_server
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Enable and start or restart server when configuration changed
+      ansible.builtin.systemd:
+        name: k3s
+        enabled: true
+        daemon_reload: "{{ k3s_service_install.changed }}"
+        state: "{{ 'restarted' if (k3s_binary_install.changed or k3s_token_install.changed or k3s_configuration.changed or k3s_service_install.changed) else 'started' }}"
+    - name: Wait for server API readiness
+      ansible.builtin.command: /usr/local/bin/k3s kubectl --server=https://{{ node_ip }}:{{ k3s_api_port }} get --raw=/readyz
+      register: server_ready
+      changed_when: false
+      retries: "{{ k3s_wait_retries }}"
+      delay: "{{ k3s_wait_delay }}"
+      until: server_ready.rc == 0 and server_ready.stdout == 'ok'
+
+- name: Join and start agents
+  hosts: k3s_agents
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Wait for private server API endpoint
+      ansible.builtin.wait_for:
+        host: "{{ hostvars[groups['k3s_server'][0]].node_ip }}"
+        port: "{{ k3s_api_port }}"
+        timeout: 120
+    - name: Enable and start or restart agent when configuration changed
+      ansible.builtin.systemd:
+        name: k3s-agent
+        enabled: true
+        daemon_reload: "{{ k3s_service_install.changed }}"
+        state: "{{ 'restarted' if (k3s_binary_install.changed or k3s_token_install.changed or k3s_configuration.changed or k3s_service_install.changed) else 'started' }}"
+
+- name: Verify nodes and export private kubeconfig
+  hosts: k3s_server
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Wait for all nodes to register
+      ansible.builtin.command: /usr/local/bin/k3s kubectl --server=https://{{ node_ip }}:{{ k3s_api_port }} get nodes -o json
+      register: nodes_json
+      changed_when: false
+      retries: "{{ k3s_wait_retries }}"
+      delay: "{{ k3s_wait_delay }}"
+      until: nodes_json.rc == 0 and ((nodes_json.stdout | from_json)['items'] | length) == groups['k3s_cluster'] | length
+    - name: Wait for every node to become Ready
+      ansible.builtin.command: /usr/local/bin/k3s kubectl --server=https://{{ node_ip }}:{{ k3s_api_port }} wait --for=condition=Ready nodes --all --timeout=300s
+      changed_when: false
+    - name: Read generated kubeconfig
+      ansible.builtin.slurp:
+        src: /etc/rancher/k3s/k3s.yaml
+      register: private_kubeconfig
+      no_log: true
+    - name: Export private kubeconfig for the inter-node IP
+      ansible.builtin.copy:
+        dest: "{{ k3s_state_dir }}/kubeconfig.yaml"
+        content: "{{ private_kubeconfig.content | b64decode | replace('https://127.0.0.1:6443', 'https://' ~ node_ip ~ ':' ~ (k3s_api_port | string)) }}"
+        mode: "0600"
+      delegate_to: localhost
+      become: false
+      no_log: true
+    - name: Print final node summary
+      ansible.builtin.command: /usr/local/bin/k3s kubectl --server=https://{{ node_ip }}:{{ k3s_api_port }} get nodes -o wide
+      changed_when: false
+      register: final_nodes
+    - name: Show node summary
+      ansible.builtin.debug:
+        var: final_nodes.stdout_lines

@@ -1,0 +1,25 @@
+node-name: {{ inventory_hostname | to_json }}
+node-ip: {{ node_ip | to_json }}
+flannel-iface: {{ k3s_node_interface | to_json }}
+token-file: /etc/rancher/k3s/token
+{% if inventory_hostname in groups['k3s_server'] %}
+bind-address: {{ node_ip | to_json }}
+advertise-address: {{ node_ip | to_json }}
+https-listen-port: {{ k3s_api_port }}
+tls-san:
+  - {{ node_ip | to_json }}
+cluster-cidr: {{ k3s_cluster_cidr | to_json }}
+service-cidr: {{ k3s_service_cidr | to_json }}
+write-kubeconfig-mode: "0600"
+secrets-encryption: true
+disable:
+{% for component in k3s_disable_components %}
+  - {{ component }}
+{% endfor %}
+{% if groups['k3s_agents'] | default([]) | length > 0 %}
+node-taint:
+  - {{ k3s_server_taint | to_json }}
+{% endif %}
+{% else %}
+server: "https://{{ hostvars[groups['k3s_server'][0]]['node_ip'] }}:{{ k3s_api_port }}"
+{% endif %}

@@ -1,0 +1,94 @@
+{
+  "variant": {
+    "number": 10,
+    "segment": "Аналитик"
+  },
+  "source": {
+    "bucket": "hh-lake",
+    "key": "it_vacancies_2024.csv",
+    "sha256": "303db922b541e4440906f5a7e8be32fb55e8808f950ffddb8c272f1548212a65",
+    "bytes": 847619384,
+    "rows": 229388,
+    "matched_analyst_rows": 46261,
+    "matched_analyst_with_skills_rows": 28930,
+    "filter": "name.casefold() contains аналитик or analyst"
+  },
+  "skill_aliases": {
+    "path": "config/skill_aliases.csv",
+    "sha256": "4cc0e8ec6b494afbbc69b8e41d5ac44133d9c52d2c350dd42ffb754b6ddade6e"
+  },
+  "baseline": {
+    "bucket": "hh-lake",
+    "key": "results/alias-mr-20261030T180112Z/pairs.csv",
+    "sha256": "061511fc0f31e1c0c55f6fa008a64e3c8a7e6312af4b3bd9b5452d437659a4b4",
+    "bytes": 7716860,
+    "distinct_pairs": 127857,
+    "frequency_sum": 879665,
+    "top10_order": "count descending, skill_1 ascending, skill_2 ascending",
+    "top10": [
+      {
+        "skill_1": "bpmn",
+        "skill_2": "uml",
+        "count": 3860
+      },
+      {
+        "skill_1": "bpmn",
+        "skill_2": "sql",
+        "count": 2955
+      },
+      {
+        "skill_1": "sql",
+        "skill_2": "uml",
+        "count": 2682
+      },
+      {
+        "skill_1": "python",
+        "skill_2": "sql",
+        "count": 2516
+      },
+      {
+        "skill_1": "sql",
+        "skill_2": "системный анализ",
+        "count": 2446
+      },
+      {
+        "skill_1": "анализ данных",
+        "skill_2": "аналитическое мышление",
+        "count": 2257
+      },
+      {
+        "skill_1": "bpmn",
+        "skill_2": "системный анализ",
+        "count": 2243
+      },
+      {
+        "skill_1": "uml",
+        "skill_2": "системный анализ",
+        "count": 2070
+      },
+      {
+        "skill_1": "sql",
+        "skill_2": "аналитическое мышление",
+        "count": 1975
+      },
+      {
+        "skill_1": "bpmn",
+        "skill_2": "бизнес-анализ",
+        "count": 1903
+      }
+    ]
+  },
+  "other_lab3_controls": {
+    "distinct_singles": 7196,
+    "singles_frequency_sum": 200883,
+    "distinct_triples": 931349,
+    "triples_frequency_sum": 3415923,
+    "triples_key": "results/alias-mr-20261030T180112Z/triples.csv",
+    "triples_sha256": "44be9056bee5b9a972d7cbcad345d8719bee4d97f6666e0d05b36491c19b7d88"
+  },
+  "verification": {
+    "baseline_pairs_csv_sha256_verified": true,
+    "source_row_counts_method": "Independent complete stdlib csv.DictReader pass over the verified source backup",
+    "frequency_controls_method": "Independent csv.DictReader pass over lab3 baseline CSV files"
+  }
+}
